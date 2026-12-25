@@ -32,7 +32,8 @@
 
   --font-display: "Space Grotesk", "Avenir Next", "Segoe UI", sans-serif;
   --font-body: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-serif: "Instrument Serif", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
 
   --shadow-cockpit: 0 24px 64px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(191, 219, 254, 0.08);
   --shadow-cobalt: 0 12px 32px rgba(0, 82, 255, 0.38);
@@ -149,7 +150,8 @@ textarea {
   background: linear-gradient(90deg, transparent, rgba(96, 165, 250, 0.22), transparent);
 }
 
-.chapter-header {
+.chapter-header,
+.section-header {
   max-width: 760px;
   margin-bottom: 44px;
 }
@@ -197,6 +199,32 @@ textarea {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.serif-em,
+em.serif-em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  font-synthesis: none;
+}
+
+.section-header h2 .serif-em {
+  color: var(--sapphire-ice);
+}
+
+.btn-lime {
+  background: linear-gradient(135deg, #c2ff2e 0%, #9ed914 100%);
+  border-color: rgba(194, 255, 46, 0.55);
+  color: #04100a;
+  box-shadow: 0 10px 26px rgba(194, 255, 46, 0.22);
+}
+
+.btn-lime:hover {
+  background: linear-gradient(135deg, #d4ff66 0%, #b4ef2a 100%);
+  box-shadow: 0 14px 32px rgba(194, 255, 46, 0.34);
 }
 
 /* Precision HUD corner registration brackets */
@@ -645,8 +673,9 @@ textarea {
 
 .hero-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.28fr) minmax(320px, 0.72fr);
-  gap: 56px;
+  /* Wider right HUD so the full 3D kayar kasa fits with padding */
+  grid-template-columns: minmax(0, 0.92fr) minmax(440px, 1.08fr);
+  gap: 40px;
   align-items: stretch;
   position: relative;
   z-index: 2;
@@ -669,7 +698,8 @@ textarea {
 }
 
 .pill-live,
-.pill-rating {
+.pill-rating,
+.pill-clock {
   display: inline-flex;
   align-items: center;
   gap: 9px;
@@ -680,6 +710,7 @@ textarea {
   font-weight: 500;
   text-decoration: none;
   backdrop-filter: blur(14px);
+  white-space: nowrap;
 }
 
 .pill-live {
@@ -689,6 +720,16 @@ textarea {
   font-family: var(--font-mono);
   font-size: 11.5px;
   letter-spacing: 0.08em;
+}
+
+.pill-clock {
+  background: rgba(10, 20, 38, 0.84);
+  border: 1px solid rgba(96, 165, 250, 0.28);
+  color: var(--sapphire-ice);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
 }
 
 .pill-rating {
@@ -725,15 +766,22 @@ textarea {
   letter-spacing: -0.048em;
   margin: 0 0 20px;
   color: var(--ink);
-  max-width: 14ch;
+  max-width: 12ch;
 }
 
-.hero-title-accent {
+.hero-title-accent,
+.hero-title .serif-em {
   display: block;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  margin-top: 0.08em;
   background: linear-gradient(95deg, #60a5fa 0%, #3b82ff 36%, #e2f1ff 72%, #c2ff2e 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  font-synthesis: none;
 }
 
 .hero-lead {
@@ -863,7 +911,7 @@ textarea {
 .hud-frame {
   position: relative;
   width: 100%;
-  min-height: 520px;
+  min-height: 580px;
   border-radius: var(--radius-lg);
   border: 1px solid rgba(96, 165, 250, 0.22);
   background: linear-gradient(180deg, rgba(7, 14, 28, 0.88) 0%, rgba(4, 8, 18, 0.96) 100%);
@@ -1506,163 +1554,280 @@ textarea {
 }
 
 /* ============================================================================
-   CHAPTER 03: INTERACTIVE NİLÜFER / BURSA CORRIDOR RADAR
+   CHAPTER 03A: ARIZADA İLK 60 SANİYE
    ============================================================================ */
-.radar-grid {
+.check-shell {
   display: grid;
-  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
-  gap: 24px;
-  align-items: start;
-}
-
-.radar-console {
-  position: relative;
-  border-radius: var(--radius-lg);
-  background: linear-gradient(180deg, rgba(15, 32, 56, 0.65) 0%, rgba(8, 16, 32, 0.94) 100%);
-  border: 1px solid var(--glass-border-strong);
-  box-shadow: var(--shadow-cockpit);
+  grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.8fr);
+  gap: 22px;
+  align-items: stretch;
   padding: 22px;
 }
 
-.radar-console-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-bottom: 14px;
+.check-list {
+  display: grid;
+  gap: 10px;
 }
 
-.radar-eyebrow {
-  display: block;
+.check-item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 14px;
+  align-items: start;
+  text-align: left;
+  width: 100%;
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(96, 165, 250, 0.18);
+  background: rgba(4, 8, 18, 0.55);
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+.check-item:hover {
+  border-color: rgba(96, 165, 250, 0.4);
+  background: rgba(15, 32, 56, 0.72);
+}
+
+.check-item[aria-pressed="true"] {
+  border-color: rgba(194, 255, 46, 0.45);
+  background: linear-gradient(135deg, rgba(194, 255, 46, 0.1), rgba(10, 20, 38, 0.88));
+}
+
+.check-box {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--sapphire-ice);
+  background: rgba(0, 82, 255, 0.16);
+  border: 1px solid rgba(96, 165, 250, 0.28);
+  flex: 0 0 auto;
+}
+
+.check-item[aria-pressed="true"] .check-box {
+  background: var(--lime);
+  color: #04100a;
+  border-color: rgba(194, 255, 46, 0.7);
+  font-weight: 700;
+}
+
+.check-copy {
+  display: grid;
+  gap: 4px;
+}
+
+.check-copy strong {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+
+.check-copy span {
+  color: var(--ink-secondary);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.check-side {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(180deg, rgba(15, 32, 56, 0.8), rgba(4, 8, 18, 0.94));
+  border: 1px solid rgba(96, 165, 250, 0.22);
+}
+
+.check-side-kicker {
+  margin: 0 0 4px;
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.14em;
   color: var(--lime);
-  margin-bottom: 4px;
 }
 
-.radar-console-head h3 {
-  font-family: var(--font-display);
-  font-size: 1.25rem;
+.check-side h3 {
   margin: 0;
-  letter-spacing: -0.02em;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  letter-spacing: -0.03em;
 }
 
-.radar-honesty-chip {
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+
+.progress-bar {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(96, 165, 250, 0.14);
+  overflow: hidden;
+}
+
+.progress-bar span {
+  display: block;
+  height: 100%;
+  width: 0%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--cobalt), var(--lime));
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.check-side-note {
+  margin: 0;
+  color: var(--ink-secondary);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.check-side-actions {
+  display: grid;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.check-side-actions .btn {
+  width: 100%;
+  justify-content: center;
+}
+
+/* ============================================================================
+   CHAPTER 03B: REAL OSM / ULUDAĞ CORRIDOR MAP
+   ============================================================================ */
+.map-shell {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--glass-border-strong);
+  background: linear-gradient(180deg, rgba(10, 20, 38, 0.88), rgba(4, 8, 18, 0.96));
+  overflow: hidden;
+  box-shadow: var(--shadow-cockpit);
+  padding: 0;
+}
+
+.map-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.map-note {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+  max-width: 58ch;
+}
+
+.cmd-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
   letter-spacing: 0.1em;
-  color: var(--sapphire-ice);
-  padding: 5px 11px;
+  color: var(--lime);
+  padding: 6px 12px;
   border-radius: 999px;
   background: rgba(4, 8, 18, 0.72);
-  border: 1px solid rgba(96, 165, 250, 0.26);
+  border: 1px solid rgba(194, 255, 46, 0.28);
+  white-space: nowrap;
 }
 
-.radar-svg-frame {
-  border-radius: 16px;
-  overflow: hidden;
-  border: 1px solid rgba(96, 165, 250, 0.2);
+.corridor-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  touch-action: manipulation;
   background: #040812;
 }
 
-.radar-map-svg {
-  width: 100%;
-  height: auto;
+.pin {
+  cursor: pointer;
 }
 
-.radar-sweep-cone {
-  transform-origin: 300px 232px;
-  animation: radarSweep 11s linear infinite;
+.pin .pin-core {
+  transition: r 0.2s ease, fill 0.2s ease;
 }
 
-@keyframes radarSweep {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.pin.is-active .pin-core {
+  fill: var(--lime);
 }
 
-.radar-reticle {
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+.pin.is-active .pin-label-bg {
+  stroke: rgba(194, 255, 46, 0.45);
+}
+
+.pin-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  fill: #d7e4f4;
   pointer-events: none;
 }
 
-.radar-node {
-  cursor: pointer;
-  outline: none;
+.pin-label-bg {
+  pointer-events: none;
 }
 
-.radar-node:focus-visible .node-core,
-.radar-node:hover .node-core {
-  fill: var(--lime);
-  stroke: #040812;
+.arc-path {
+  fill: none;
+  stroke: var(--lime);
+  stroke-width: 1.8;
+  stroke-dasharray: 6 5;
+  opacity: 0;
+  transition: opacity 0.25s ease;
 }
 
-.radar-node-label {
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-weight: 500;
-  fill: #cbd9ee;
-  letter-spacing: 0.05em;
-  transition: fill 0.2s ease;
-  user-select: none;
+.arc-path.is-on {
+  opacity: 0.9;
 }
 
-.radar-node.is-hub .radar-node-label,
-.radar-node.is-selected .radar-node-label,
-.radar-node:hover .radar-node-label {
-  fill: var(--lime);
-  font-weight: 600;
-}
-
-.radar-chip-bar {
+.map-chips {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 16px;
+  padding: 14px 18px 18px;
+  border-top: 1px solid var(--glass-border);
 }
 
-.radar-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+.chip {
+  appearance: none;
+  border: 1px solid rgba(96, 165, 250, 0.22);
+  background: rgba(10, 20, 38, 0.78);
+  color: var(--ink-secondary);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
   min-height: 36px;
   padding: 0 12px;
   border-radius: 999px;
-  border: 1px solid rgba(96, 165, 250, 0.22);
-  background: rgba(4, 8, 18, 0.65);
-  color: var(--ink-secondary);
-  font-size: 0.84rem;
-  font-weight: 500;
   cursor: pointer;
-  transition: all 0.18s ease;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  white-space: nowrap;
 }
 
-.radar-chip:hover {
-  border-color: var(--sapphire);
+.chip:hover {
+  border-color: rgba(96, 165, 250, 0.48);
   color: var(--ink);
 }
 
-.radar-chip[aria-pressed="true"] {
+.chip[aria-pressed="true"] {
   background: rgba(0, 82, 255, 0.28);
-  border-color: var(--lime);
+  border-color: rgba(194, 255, 46, 0.45);
   color: var(--lime);
-}
-
-.radar-chip-hub {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--lime);
-}
-
-.radar-side-col {
-  display: grid;
-  gap: 16px;
 }
 
 .glass-panel {
@@ -1671,171 +1836,6 @@ textarea {
   border: 1px solid var(--glass-border);
   box-shadow: var(--shadow-cockpit);
   padding: 22px;
-}
-
-.panel-top-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 10px;
-}
-
-.panel-kicker {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  color: var(--sapphire);
-  margin-bottom: 6px;
-}
-
-.panel-top-row .panel-kicker {
-  margin-bottom: 0;
-}
-
-.panel-tag-lime {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.1em;
-  color: var(--lime);
-  padding: 3px 9px;
-  border-radius: 999px;
-  background: rgba(194, 255, 46, 0.12);
-  border: 1px solid rgba(194, 255, 46, 0.3);
-}
-
-.selected-district-name {
-  font-family: var(--font-display);
-  font-size: 1.75rem;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  margin: 0 0 4px;
-}
-
-.selected-district-corridor {
-  margin: 0 0 10px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--lime);
-}
-
-.selected-district-summary {
-  margin: 0 0 18px;
-  color: var(--ink-secondary);
-  font-size: 0.94rem;
-}
-
-.selected-district-actions .btn {
-  width: 100%;
-}
-
-.hub-title {
-  font-family: var(--font-display);
-  font-size: 1.05rem;
-  font-weight: 700;
-  line-height: 1.35;
-  margin: 0 0 14px;
-  color: var(--ink);
-}
-
-.nap-grid {
-  display: grid;
-  gap: 12px;
-  margin: 0 0 18px;
-}
-
-.nap-grid dt {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.13em;
-  color: var(--ink-muted);
-  margin-bottom: 3px;
-}
-
-.nap-grid dd {
-  margin: 0;
-  color: var(--ink-secondary);
-  font-size: 0.92rem;
-}
-
-.nap-inline-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-.nap-phone {
-  color: var(--ink);
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.nap-phone:hover {
-  color: var(--lime);
-}
-
-.hub-card-actions {
-  display: grid;
-  grid-template-columns: 1.25fr 0.75fr;
-  gap: 10px;
-}
-
-.hub-card-actions .btn {
-  min-height: 44px;
-  padding: 0 14px;
-  font-size: 0.86rem;
-}
-
-.rating-trust-card {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 20px;
-  align-items: center;
-  border-color: rgba(194, 255, 46, 0.24);
-}
-
-.rating-big-row {
-  display: flex;
-  align-items: baseline;
-  gap: 4px;
-}
-
-.rating-big-score {
-  font-family: var(--font-display);
-  font-size: 2.8rem;
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.05em;
-  color: var(--ink);
-}
-
-.rating-big-outof {
-  font-family: var(--font-mono);
-  font-size: 1rem;
-  color: var(--ink-muted);
-}
-
-.rating-stars-lg {
-  color: var(--lime);
-  font-size: 1.05rem;
-  letter-spacing: 0.08em;
-  margin-top: 6px;
-}
-
-.rating-right strong {
-  display: block;
-  font-family: var(--font-display);
-  font-size: 1.05rem;
-  color: var(--ink);
-  margin-bottom: 6px;
-}
-
-.rating-right p {
-  margin: 0;
-  color: var(--ink-secondary);
-  font-size: 0.88rem;
-  line-height: 1.55;
 }
 
 /* ============================================================================
@@ -2551,15 +2551,15 @@ textarea {
 /* ============================================================================
    TABLET BREAKPOINT (<= 1023px)
    ============================================================================ */
-/* Mid desktop: keep generous left copy clearance at 1280–1439 */
+/* Mid desktop: keep HUD wide enough for full truck framing */
 @media (min-width: 1024px) and (max-width: 1439px) {
   .hero-layout {
-    grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr);
-    gap: 40px;
+    grid-template-columns: minmax(0, 0.88fr) minmax(400px, 1.12fr);
+    gap: 28px;
   }
 
   .hero-content {
-    max-width: 540px;
+    max-width: 520px;
   }
 
   .hero-title {
@@ -2571,7 +2571,7 @@ textarea {
   }
 
   .hud-frame {
-    min-height: 460px;
+    min-height: 520px;
   }
 
   .hud-tag-full {
@@ -2658,7 +2658,7 @@ textarea {
   }
 
   .hydraulic-grid,
-  .radar-grid,
+  .check-shell,
   .dispatch-grid,
   .footer-grid {
     grid-template-columns: 1fr;
@@ -2869,10 +2869,15 @@ textarea {
 
   .pricing-shell,
   .hydraulic-stage-card,
-  .radar-console,
+  .map-shell,
+  .check-shell,
   .dispatch-ticket,
   .control-block {
     padding: 18px;
+  }
+
+  .map-shell {
+    padding: 0;
   }
 
   .footer-cta-strip {
@@ -2925,16 +2930,15 @@ textarea {
   }
 
   .status-dot,
-  .scroll-cue-line,
-  .radar-sweep-cone {
+  .scroll-cue-line {
     animation: none;
   }
 
   .btn,
   .bento-card,
-  .radar-reticle,
   .chapter-step-card,
-  .stage-progress-fill {
+  .stage-progress-fill,
+  .progress-bar span {
     transition: none;
   }
 

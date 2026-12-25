@@ -416,6 +416,45 @@ function mat4Multiply(a: Float32Array, b: Float32Array): Float32Array {
   return out;
 }
 
+/**
+ * Aspect-aware framing so the full kayar kasa (bumper → rear ramp) fits
+ * inside portrait desktop HUD cards with generous padding.
+ * Truck world extent ≈ x[-3.44, 3.02] — pull back / widen FOV when aspect is narrow.
+ */
+function computeTruckFraming(aspect: number, isDesktop: boolean) {
+  if (!isDesktop) {
+    return {
+      fov: 0.84,
+      camZ: -10.2,
+      offsetX: 0.015,
+      shiftY: 0.06,
+      meshY: -0.62,
+      yawBase: -2.28,
+      yawAmp: 0.1,
+      pitchBase: 0.26,
+      parallaxX: 0.14,
+      parallaxY: 0.08,
+    };
+  }
+
+  // aspect = canvas width/height. Narrow HUD (~0.7–1.0) was clipping at 1280/1440.
+  const narrow = Math.max(0, 1.35 - aspect);
+  const fov = 0.74 + narrow * 0.28;
+  const camZ = -(9.4 + narrow * 3.6);
+  return {
+    fov,
+    camZ,
+    offsetX: 0.01,
+    shiftY: 0.03 + narrow * 0.02,
+    meshY: -0.52,
+    yawBase: -2.28,
+    yawAmp: 0.08,
+    pitchBase: 0.24,
+    parallaxX: 0.12,
+    parallaxY: 0.07,
+  };
+}
+
 function mat4Perspective(fovRad: number, aspect: number, near: number, far: number, shiftX: number, shiftY: number): Float32Array {
   const f = 1.0 / Math.tan(fovRad / 2);
   const nf = 1 / (near - far);
@@ -694,17 +733,20 @@ function startCanvas2DEngine(
       }
     }
 
-    // 3. Project 3D flatbed recovery vehicle
-    const yaw = -2.18 + Math.sin(t * 0.35) * 0.12 + mx * 0.16;
-    const pitch = 0.23 + my * 0.11;
+    // 3. Project 3D flatbed recovery vehicle — aspect-aware framing
+    const aspect2d = width / Math.max(height, 1);
+    const framing2d = computeTruckFraming(aspect2d, isDesktop);
+    const yaw = framing2d.yawBase + 0.14 + Math.sin(t * 0.35) * framing2d.yawAmp + mx * framing2d.parallaxX;
+    const pitch = framing2d.pitchBase - 0.05 + my * framing2d.parallaxY;
     const cosY = Math.cos(yaw);
     const sinY = Math.sin(yaw);
     const cosX = Math.cos(pitch);
     const sinX = Math.sin(pitch);
-    const camDist = isDesktop ? 8.0 : 9.2;
-    const scale = Math.min(width, height) * (isDesktop ? 0.88 : 0.82);
+    const camDist = Math.abs(framing2d.camZ) * 0.96;
+    const scalePad = aspect2d < 1.05 ? 0.72 : aspect2d < 1.35 ? 0.78 : 0.84;
+    const scale = Math.min(width, height) * scalePad;
     const cx = width * 0.5;
-    const cy = height * (isDesktop ? 0.62 : 0.58);
+    const cy = height * (isDesktop ? 0.58 : 0.56);
 
     const project = ([x, y, z]: Vec3): [number, number, number] => {
       const rx = x * cosY - z * sinY;
@@ -901,9 +943,11 @@ export function initSpatialHero() {
     my += (targetMy - my) * 0.06;
 
     const isDesktop = window.innerWidth >= 1024;
-    // Canvas lives inside the HUD panel — keep mesh centered with mild parallax
-    const offsetX = 0.02;
-    const shiftY = isDesktop ? 0.02 : 0.08;
+    // Canvas lives inside the HUD panel — frame full kayar kasa by aspect
+    const aspect = width / Math.max(height, 1);
+    const framing = computeTruckFraming(aspect, isDesktop);
+    const offsetX = framing.offsetX;
+    const shiftY = framing.shiftY;
 
     // Pass 1: Volumetric highway & horizon depth fog
     gl.disable(gl.DEPTH_TEST);
@@ -917,15 +961,14 @@ export function initSpatialHero() {
     gl.drawArrays(gl.TRIANGLES, 0, 3);
 
     // Pass 2: 3D Volumetric + Wireframe Flatbed Recovery Silhouette
-    const aspect = width / Math.max(height, 1);
-    const proj = mat4Perspective(isDesktop ? 0.78 : 0.82, aspect, 0.2, 60.0, offsetX, shiftY);
-    const camZ = isDesktop ? -8.4 : -9.6;
-    const yaw = -2.32 + Math.sin(t * 0.34) * 0.14 + mx * 0.2;
-    const pitch = 0.28 + my * 0.1;
+    const proj = mat4Perspective(framing.fov, aspect, 0.2, 60.0, offsetX, shiftY);
+    const camZ = framing.camZ;
+    const yaw = framing.yawBase + Math.sin(t * 0.34) * framing.yawAmp + mx * framing.parallaxX;
+    const pitch = framing.pitchBase + my * framing.parallaxY;
     const bob = Math.sin(t * 1.35) * 0.03;
 
     // Drop mesh slightly so the cab roof clears the HUD top badges
-    let mv = mat4Translate(0, -0.72 + bob, camZ);
+    let mv = mat4Translate(0, framing.meshY + bob, camZ);
     mv = mat4Multiply(mv, mat4RotateX(pitch));
     mv = mat4Multiply(mv, mat4RotateY(yaw));
     const mvp = mat4Multiply(proj, mv);

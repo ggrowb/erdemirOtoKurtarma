@@ -85,7 +85,7 @@ export function initCockpitInteractions() {
   });
 
   // Active section highlight in nav + desktop chapter rail
-  const trackedIds = ['icerik', 'nasil-calisir', 'hizmetler', 'bolgeler', 'sevk', 'sss'];
+  const trackedIds = ['icerik', 'nasil-calisir', 'ilk-60', 'hizmetler', 'bolgeler', 'sevk', 'sss'];
   const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]'));
   const railLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-rail-link]'));
 
@@ -540,100 +540,108 @@ export function initCockpitInteractions() {
   });
 
   // ==========================================================================
-  // 5. INTERACTIVE NİLÜFER / BURSA CORRIDOR RADAR
+  // 5. REAL OSM / ULUDAĞ CORRIDOR MAP → DISPATCH PREFILL
   // ==========================================================================
-  const radarNodes = Array.from(document.querySelectorAll<SVGGElement>('[data-radar-node]'));
-  const radarChips = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-radar-chip]'));
-  const radarBeam = document.querySelector<SVGPathElement>('[data-radar-beam]');
-  const radarReticle = document.querySelector<SVGGElement>('[data-radar-reticle]');
-  const radarName = document.querySelector<HTMLElement>('[data-radar-name]');
-  const radarCorridor = document.querySelector<HTMLElement>('[data-radar-corridor]');
-  const radarSummary = document.querySelector<HTMLElement>('[data-radar-summary]');
-  const radarApplyBtn = document.querySelector<HTMLButtonElement>('[data-radar-apply]');
+  const mapRoot = document.querySelector<HTMLElement>('[data-corridor-map]');
+  const mapPins = Array.from(document.querySelectorAll<SVGGElement>('[data-pin]'));
+  const mapChips = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-map-chip]'));
+  const districtToPin = Object.fromEntries(DISTRICTS.map((d) => [d.name, d.id]));
 
-  const hub = DISTRICTS.find((d) => d.isHub) || DISTRICTS[0];
-  let activeRadarDistrict = hub.name;
-
-  function syncRadarToDistrict(name: string) {
-    const target = DISTRICTS.find((d) => d.name === name);
-    if (!target) return;
-    activeRadarDistrict = target.name;
-
-    radarNodes.forEach((node) => {
-      const isMatch = node.dataset.radarNode === target.name;
-      node.classList.toggle('is-selected', isMatch);
-      node.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+  function highlightMap(district: string) {
+    const pinId = districtToPin[district] || 'ucevler';
+    mapPins.forEach((pin) => {
+      pin.classList.toggle('is-active', pin.getAttribute('data-pin') === pinId);
     });
-    radarChips.forEach((chip) => {
-      chip.setAttribute('aria-pressed', chip.dataset.radarChip === target.name ? 'true' : 'false');
+    document.querySelectorAll<SVGPathElement>('[data-arc]').forEach((arc) => {
+      arc.classList.toggle('is-on', arc.getAttribute('data-arc') === pinId);
     });
+    mapChips.forEach((chip) => {
+      chip.setAttribute('aria-pressed', chip.dataset.mapChip === district ? 'true' : 'false');
+    });
+  }
 
-    if (radarReticle) {
-      radarReticle.setAttribute('transform', `translate(${target.x}, ${target.y})`);
+  function selectFromMap(district: string, scrollToDispatch = false) {
+    if (!district) return;
+    highlightMap(district);
+    selectedPlace = district;
+    setPressedGroup(placeButtons, selectedPlace);
+    syncDispatch(scrollToDispatch);
+    if (scrollToDispatch) {
+      document.getElementById('sevk')?.scrollIntoView({ behavior: scrollBehavior, block: 'start' });
     }
+  }
 
-    if (radarBeam) {
-      if (target.isHub) {
-        radarBeam.setAttribute('d', `M${hub.x} ${hub.y} L${hub.x} ${hub.y}`);
-        radarBeam.style.opacity = '0';
-      } else {
-        const mx = (hub.x + target.x) / 2;
-        const my = (hub.y + target.y) / 2 - 26;
-        radarBeam.setAttribute('d', `M${hub.x} ${hub.y} Q${mx.toFixed(1)} ${my.toFixed(1)} ${target.x} ${target.y}`);
-        radarBeam.style.opacity = '1';
-        if (!reducedMotion) {
-          const len = radarBeam.getTotalLength();
-          radarBeam.style.strokeDasharray = `${len}`;
-          radarBeam.style.strokeDashoffset = `${len}`;
-          void radarBeam.getBoundingClientRect();
-          radarBeam.style.transition = 'stroke-dashoffset 0.55s cubic-bezier(0.22, 1, 0.36, 1)';
-          radarBeam.style.strokeDashoffset = '0';
+  if (mapRoot) {
+    mapPins.forEach((pin) => {
+      const activate = () => {
+        const district = pin.dataset.district;
+        if (district) selectFromMap(district, false);
+      };
+      pin.addEventListener('click', activate);
+      pin.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          activate();
         }
-      }
-    }
-
-    if (radarName) radarName.textContent = target.name;
-    if (radarCorridor) radarCorridor.textContent = target.corridor;
-    if (radarSummary) radarSummary.textContent = target.summary;
-  }
-
-  function selectFromRadar(name: string) {
-    syncRadarToDistrict(name);
-    selectedPlace = name;
-    setPressedGroup(placeButtons, selectedPlace);
-    syncDispatch(false);
-  }
-
-  radarNodes.forEach((node) => {
-    const pick = () => {
-      const name = node.dataset.radarNode;
-      if (name) selectFromRadar(name);
-    };
-    node.addEventListener('click', pick);
-    node.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        pick();
-      }
+      });
     });
-  });
 
-  radarChips.forEach((chip) => {
-    chip.addEventListener('click', () => {
-      const name = chip.dataset.radarChip;
-      if (name) selectFromRadar(name);
+    mapChips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        selectFromMap(chip.dataset.mapChip || 'Üçevler', true);
+      });
     });
-  });
 
-  radarApplyBtn?.addEventListener('click', () => {
-    selectedPlace = activeRadarDistrict;
-    setPressedGroup(placeButtons, selectedPlace);
-    syncDispatch(true);
-    document.getElementById('sevk')?.scrollIntoView({ behavior: scrollBehavior, block: 'start' });
-  });
+    highlightMap('Üçevler');
+  }
 
   // ==========================================================================
-  // 6. SCROLL LISTENER & INITIAL SYNC
+  // 6. ARIZADA İLK 60 SANİYE CHECKLIST
+  // ==========================================================================
+  const checkButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-check]'));
+  const checkCount = document.querySelector<HTMLElement>('[data-check-count]');
+  const checkBar = document.querySelector<HTMLElement>('[data-check-bar]');
+
+  function syncChecks() {
+    const done = checkButtons.filter((btn) => btn.getAttribute('aria-pressed') === 'true').length;
+    if (checkCount) checkCount.textContent = `${done} / ${checkButtons.length}`;
+    if (checkBar) {
+      checkBar.style.width = `${(done / Math.max(checkButtons.length, 1)) * 100}%`;
+    }
+  }
+
+  checkButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const on = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', on ? 'false' : 'true');
+      syncChecks();
+    });
+  });
+  syncChecks();
+
+  // ==========================================================================
+  // 7. LIVE BURSA CLOCK (Europe/Istanbul)
+  // ==========================================================================
+  const clockEl = document.querySelector<HTMLElement>('[data-live-clock]');
+  function tickClock() {
+    if (!clockEl) return;
+    try {
+      const fmt = new Intl.DateTimeFormat('tr-TR', {
+        timeZone: 'Europe/Istanbul',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false,
+      });
+      clockEl.textContent = `BURSA ${fmt.format(new Date())} · 7/24`;
+    } catch {
+      clockEl.textContent = 'BURSA 7/24';
+    }
+  }
+  tickClock();
+  window.setInterval(tickClock, 30000);
+
+  // ==========================================================================
+  // 8. SCROLL LISTENER & INITIAL SYNC
   // ==========================================================================
   let scrollTicking = false;
   const onScroll = () => {
@@ -653,7 +661,5 @@ export function initCockpitInteractions() {
   updateGlobalScroll();
   applyHydraulicProgress(0.42); // Show crisp hydraulic rampa open state on initial static render before scroll updates
   updateHydraulicFromScroll();
-  syncRadarToDistrict('Özlüce');
-  syncRadarToDistrict('Üçevler');
   syncDispatch(false);
 }
