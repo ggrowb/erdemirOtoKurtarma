@@ -1,0 +1,66 @@
+---
+import { FAQS, PRICING_FACTORS } from '../lib/site';
+---
+<section class="section chapter-pricing" id="ucret">
+  <div class="wrap">
+    <div class="pricing-shell">
+      <div class="hud-corner hud-tl" aria-hidden="true"></div>
+      <div class="hud-corner hud-tr" aria-hidden="true"></div>
+      <div class="hud-corner hud-bl" aria-hidden="true"></div>
+      <div class="hud-corner hud-br" aria-hidden="true"></div>
+
+      <div class="pricing-intro">
+        <p class="section-kicker">
+          <span class="kicker-num">BÖLÜM 06</span>
+          <span class="kicker-sep">//</span>
+          <span>ŞEFFAF ÜCRET İLKESİ</span>
+        </p>
+        <h2>Yönlendirme öncesinde net ücret bilgisi</h2>
+        <p class="section-lead">
+          Bu sayfada sabit tarife, paket rakamı veya tahmini dakika yazılmaz. Ücret, konum ve araç bilgisi alındıktan sonra ekip yola çıkmadan önce telefon veya WhatsApp üzerinden netleştirilir.
+        </p>
+      </div>
+
+      <ul class="pricing-grid">
+        {PRICING_FACTORS.map((item) => (
+          <li class="pricing-item">
+            <span class="pricing-code">{item.code}</span>
+            <h3>{item.title}</h3>
+            <p>{item.copy}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section chapter-faq" id="sss">
+  <div class="wrap">
+    <div class="chapter-header">
+      <p class="section-kicker">
+        <span class="kicker-num">BÖLÜM 07</span>
+        <span class="kicker-sep">//</span>
+        <span>SIK SORULANLAR</span>
+      </p>
+      <h2>Aramadan önce bilmeniz gerekenler</h2>
+      <p class="section-lead">
+        7/24 ulaşım, ücretlendirme, hizmet bölgeleri ve yol kenarı güvenliği hakkında net yanıtlar.
+      </p>
+    </div>
+
+    <div class="faq-grid">
+      {FAQS.map((item, idx) => (
+        <details class="faq-item" open={idx === 0}>
+          <summary>
+            <span class="faq-num">{String(idx + 1).padStart(2, '0')}</span>
+            <span class="faq-q">{item.q}</span>
+            <span class="faq-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="faq-body">
+            <p>{item.a}</p>
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

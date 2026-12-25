@@ -7,9 +7,14 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "qa": "node scripts/qa.mjs",
+    "capture:og": "node scripts/capture-og.mjs"
   },
   "dependencies": {
     "astro": "5.18.2"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^26.3.0"
   }
 }

@@ -1,0 +1,295 @@
+---
+import { PROCESS_STEPS } from '../lib/site';
+---
+<section class="section chapter-hydraulic" id="nasil-calisir" data-hydraulic-section>
+  <div class="wrap">
+    <div class="chapter-header">
+      <p class="section-kicker">
+        <span class="kicker-num">BÖLÜM 01</span>
+        <span class="kicker-sep">//</span>
+        <span>HİDROLİK YÜKLEME VE YÖNLENDİRME</span>
+      </p>
+      <h2>Dört adımda kontrollü yükleme süreci</h2>
+      <p class="section-lead">
+        Arama veya WhatsApp mesajı ile başlayan süreç; konum teyidi, ön ücret onayı ve araca uygun kayar kasa yükleme adımlarıyla şeffaf biçimde ilerler.
+      </p>
+    </div>
+
+    <div class="hydraulic-grid">
+      <div class="hydraulic-stage-col">
+        <div class="hydraulic-stage-card" data-hydraulic-card>
+          <div class="hud-corner hud-tl" aria-hidden="true"></div>
+          <div class="hud-corner hud-tr" aria-hidden="true"></div>
+          <div class="hud-corner hud-bl" aria-hidden="true"></div>
+          <div class="hud-corner hud-br" aria-hidden="true"></div>
+
+          <div class="stage-topbar">
+            <div class="stage-title-group">
+              <span class="stage-badge">
+                <span class="status-dot" aria-hidden="true"></span>
+                KAYAR KASA ŞEMASI
+              </span>
+              <span class="stage-sub" data-hyd-stage-label>01 · İLK TEMAS VE YAKLAŞIM</span>
+            </div>
+            <div class="stage-pills" role="tablist" aria-label="Yükleme aşamaları">
+              {PROCESS_STEPS.map((step, idx) => (
+                <button
+                  type="button"
+                  class="stage-pill-btn"
+                  role="tab"
+                  aria-selected={idx === 0 ? 'true' : 'false'}
+                  data-hyd-tab={idx}
+                >
+                  {step.index}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div class="stage-viewport">
+            <svg
+              class="hydraulic-svg"
+              viewBox="0 0 760 350"
+              role="img"
+              aria-labelledby="hyd-title hyd-desc"
+            >
+              <title id="hyd-title">Kayar kasa hidrolik yükleme şeması</title>
+              <desc id="hyd-desc">Kayar kasa çekicinin rampasının hidrolik pistonla açılması, aracın vinç hattıyla kontrollü çekilmesi ve sabitlenmesini gösteren etkileşimli teknik şema.</desc>
+              <defs>
+                <linearGradient id="hyd-bg" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#071225" />
+                  <stop offset="100%" stop-color="#040812" />
+                </linearGradient>
+                <radialGradient id="hyd-glow" cx="50%" cy="62%" r="48%">
+                  <stop offset="0%" stop-color="#0052FF" stop-opacity="0.28" />
+                  <stop offset="100%" stop-color="#0052FF" stop-opacity="0" />
+                </radialGradient>
+                <linearGradient id="hyd-cab" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#17386A" />
+                  <stop offset="100%" stop-color="#0A1B38" />
+                </linearGradient>
+                <linearGradient id="hyd-deck" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#112A52" />
+                  <stop offset="100%" stop-color="#1A3F7A" />
+                </linearGradient>
+                <linearGradient id="hyd-beam" x1="1" y1="0.5" x2="0" y2="0.5">
+                  <stop offset="0%" stop-color="#60A5FA" stop-opacity="0.34" />
+                  <stop offset="100%" stop-color="#0052FF" stop-opacity="0" />
+                </linearGradient>
+                <pattern id="hyd-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+                  <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#3B82FF" stroke-opacity="0.09" stroke-width="1" />
+                </pattern>
+              </defs>
+
+              <!-- Blueprint backdrop -->
+              <rect width="760" height="350" rx="16" fill="url(#hyd-bg)" />
+              <rect width="760" height="350" rx="16" fill="url(#hyd-grid)" />
+              <rect width="760" height="350" rx="16" fill="url(#hyd-glow)" />
+
+              <!-- Asphalt horizon & elevation markers -->
+              <line x1="24" y1="278" x2="736" y2="278" stroke="#3B82FF" stroke-opacity="0.48" stroke-width="1.5" />
+              <line x1="24" y1="284" x2="736" y2="284" stroke="#3B82FF" stroke-opacity="0.16" stroke-width="1" stroke-dasharray="8 10" />
+              <g font-family="IBM Plex Mono, monospace" font-size="10" fill="#6F89B0">
+                <text x="32" y="302">ZEMİN HATTI · 0.00</text>
+                <text x="612" y="302">HİDROLİK RAMPA ŞEMASI</text>
+              </g>
+
+              <!-- Forward headlight beam -->
+              <polygon points="108,214 26,238 26,276 108,248" fill="url(#hyd-beam)" />
+
+              <!-- Fixed Chassis & Recovery Cab (facing left) -->
+              <g id="hyd-truck-base">
+                <!-- Chassis frame -->
+                <rect x="112" y="232" width="332" height="16" rx="4" fill="#0B1D39" stroke="#3B82FF" stroke-opacity="0.6" stroke-width="1.3" />
+                <!-- Hydraulic pivot cradle -->
+                <circle cx="422" cy="238" r="7" fill="#0F264A" stroke="#60A5FA" stroke-width="1.5" />
+                <circle cx="422" cy="238" r="2.5" fill="#C2FF2E" />
+                <!-- Cab body -->
+                <path
+                  d="M110 236 L110 184 L132 146 L216 146 L220 236 Z"
+                  fill="url(#hyd-cab)"
+                  stroke="#60A5FA"
+                  stroke-width="1.6"
+                  stroke-linejoin="round"
+                />
+                <!-- Windshield -->
+                <path
+                  d="M119 184 L137 154 L174 154 L174 184 Z"
+                  fill="#040C1B"
+                  stroke="#93C5FD"
+                  stroke-opacity="0.7"
+                  stroke-width="1.2"
+                />
+                <!-- Cab side trim & headlight -->
+                <line x1="112" y1="212" x2="218" y2="212" stroke="#3B82FF" stroke-opacity="0.45" stroke-width="1" />
+                <rect x="106" y="206" width="8" height="14" rx="2" fill="#F5F8FF" />
+                <!-- Signal lime roof beacon -->
+                <g data-hyd-beacon>
+                  <rect x="162" y="135" width="34" height="9" rx="4" fill="#C2FF2E" />
+                  <ellipse cx="179" cy="139" rx="28" ry="12" fill="#C2FF2E" fill-opacity="0.22" />
+                </g>
+                <!-- Front & Rear truck wheels -->
+                <g>
+                  <circle cx="164" cy="252" r="25" fill="#050C1A" stroke="#60A5FA" stroke-width="2.2" />
+                  <circle cx="164" cy="252" r="13" fill="#0D2244" stroke="#3B82FF" stroke-width="1.4" />
+                  <circle cx="164" cy="252" r="4" fill="#C2FF2E" />
+                  <circle cx="386" cy="252" r="25" fill="#050C1A" stroke="#60A5FA" stroke-width="2.2" />
+                  <circle cx="386" cy="252" r="13" fill="#0D2244" stroke="#3B82FF" stroke-width="1.4" />
+                  <circle cx="386" cy="252" r="4" fill="#C2FF2E" />
+                </g>
+              </g>
+
+              <!-- Dynamic Hydraulic Cylinder -->
+              <g>
+                <line x1="276" y1="238" x2="326" y2="220" stroke="#3B82FF" stroke-width="6" stroke-linecap="round" data-hyd-piston-outer />
+                <line x1="276" y1="238" x2="326" y2="220" stroke="#C2FF2E" stroke-width="2.2" stroke-linecap="round" data-hyd-piston-rod />
+                <circle cx="276" cy="238" r="4" fill="#60A5FA" />
+              </g>
+
+              <!-- Articulated Tilting Flatbed Deck (Kayar Kasa) -->
+              <g data-hyd-bed>
+                <!-- Deck base -->
+                <path
+                  d="M230 218 L478 218 L508 232 L230 232 Z"
+                  fill="url(#hyd-deck)"
+                  stroke="#60A5FA"
+                  stroke-width="1.6"
+                  stroke-linejoin="round"
+                />
+                <!-- Structural deck ticks -->
+                <g stroke="#93C5FD" stroke-opacity="0.45" stroke-width="1.2">
+                  <line x1="268" y1="219" x2="268" y2="231" />
+                  <line x1="308" y1="219" x2="308" y2="231" />
+                  <line x1="348" y1="219" x2="348" y2="231" />
+                  <line x1="388" y1="219" x2="388" y2="231" />
+                  <line x1="428" y1="219" x2="428" y2="231" />
+                  <line x1="468" y1="219" x2="468" y2="231" />
+                </g>
+                <!-- Headboard & winch unit -->
+                <path
+                  d="M230 218 L230 156 L244 156 L248 218 Z"
+                  fill="#0D2347"
+                  stroke="#60A5FA"
+                  stroke-width="1.5"
+                />
+                <circle cx="246" cy="204" r="6" fill="#040812" stroke="#C2FF2E" stroke-width="1.6" />
+                <!-- Safety lock glow envelope (visible when locked) -->
+                <rect
+                  x="256"
+                  y="144"
+                  width="216"
+                  height="72"
+                  rx="10"
+                  fill="#C2FF2E"
+                  fill-opacity="0.06"
+                  stroke="#C2FF2E"
+                  stroke-width="1.4"
+                  stroke-dasharray="5 5"
+                  opacity="0"
+                  data-hyd-lock-frame
+                />
+              </g>
+
+              <!-- Dynamic Winch Cable -->
+              <line
+                x1="246"
+                y1="204"
+                x2="546"
+                y2="254"
+                stroke="#C2FF2E"
+                stroke-width="2"
+                stroke-dasharray="6 4"
+                opacity="0"
+                data-hyd-cable
+              />
+
+              <!-- Articulated Stranded Coupe Silhouette -->
+              <g data-hyd-car>
+                <!-- Coupe wireframe + translucent shell -->
+                <path
+                  d="M0 34 L12 18 L48 14 L82 0 L132 0 L166 16 L176 22 L176 38 L0 38 Z"
+                  fill="rgba(0, 82, 255, 0.22)"
+                  stroke="#DBEAFE"
+                  stroke-width="1.6"
+                  stroke-linejoin="round"
+                />
+                <!-- Coupe cabin window -->
+                <path
+                  d="M52 16 L84 4 L128 4 L154 16 Z"
+                  fill="rgba(4, 12, 28, 0.78)"
+                  stroke="#60A5FA"
+                  stroke-width="1.1"
+                />
+                <!-- Coupe lights -->
+                <rect x="2" y="22" width="7" height="5" rx="1.5" fill="#93C5FD" />
+                <rect x="169" y="22" width="6" height="5" rx="1.5" fill="#C2FF2E" />
+                <!-- Coupe wheels -->
+                <circle cx="38" cy="39" r="14" fill="#050C1A" stroke="#93C5FD" stroke-width="2" />
+                <circle cx="38" cy="39" r="6" fill="#0F264A" stroke="#60A5FA" stroke-width="1.2" />
+                <circle cx="138" cy="39" r="14" fill="#050C1A" stroke="#93C5FD" stroke-width="2" />
+                <circle cx="138" cy="39" r="6" fill="#0F264A" stroke="#60A5FA" stroke-width="1.2" />
+                <!-- Signal-lime wheel chock locks -->
+                <g opacity="0" data-hyd-chocks>
+                  <polygon points="18,53 26,45 26,53" fill="#C2FF2E" />
+                  <polygon points="158,53 150,45 150,53" fill="#C2FF2E" />
+                </g>
+              </g>
+
+              <!-- Mechanical angle arc indicator -->
+              <g font-family="IBM Plex Mono, monospace" font-size="11" fill="#C2FF2E">
+                <text x="536" y="42" text-anchor="end" fill="#8BA3C7">EĞİM AÇISI</text>
+                <text x="546" y="42" text-anchor="start" data-hyd-angle-svg>0.0°</text>
+                <text x="724" y="42" text-anchor="end" fill="#60A5FA" data-hyd-status-svg>HAZIR</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="stage-readouts">
+            <div class="readout-cell">
+              <span class="readout-label">AKTİF AŞAMA</span>
+              <span class="readout-val" data-hyd-step-val>01 / 04</span>
+            </div>
+            <div class="readout-cell">
+              <span class="readout-label">KASA EĞİMİ</span>
+              <span class="readout-val" data-hyd-angle-val>0° KİLİTLİ</span>
+            </div>
+            <div class="readout-cell">
+              <span class="readout-label">VİNÇ HATTI</span>
+              <span class="readout-val readout-lime" data-hyd-winch-val>BEKLEMEDE</span>
+            </div>
+            <div class="readout-cell">
+              <span class="readout-label">ÜCRET İLKESİ</span>
+              <span class="readout-val">ÖN ONAYLI</span>
+            </div>
+          </div>
+
+          <div class="stage-progress-bar" aria-hidden="true">
+            <div class="stage-progress-fill" data-hyd-progress></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hydraulic-steps-col">
+        {PROCESS_STEPS.map((step, idx) => (
+          <article
+            class:list={['chapter-step-card', { 'is-active': idx === 0 }]}
+            data-hyd-step={idx}
+            tabindex="0"
+          >
+            <div class="step-card-head">
+              <span class="step-num">{step.index}</span>
+              <span class="step-tag">{step.tag}</span>
+            </div>
+            <h3>{step.title}</h3>
+            <p>{step.copy}</p>
+            <div class="step-meta">
+              <span>{step.bedAngle}</span>
+              <span class="step-meta-dot" aria-hidden="true"></span>
+              <span>{step.winchState}</span>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

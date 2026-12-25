@@ -1,0 +1,83 @@
+---
+import { PHONE_DISPLAY, PHONE_TEL } from '../lib/site';
+
+const checks = [
+  {
+    title: 'Dörtlüleri yak, sağa çek',
+    copy: 'Mümkünse aracı güvenli bir noktaya alın ve dörtlü ikazları yakın.',
+  },
+  {
+    title: 'Reflektörü konumlandır',
+    copy: 'Trafik uygunsa reflektörü aracın gerisine, görünür bir noktaya koyun.',
+  },
+  {
+    title: 'Araç dışına, güvenli alana geç',
+    copy: 'Otoyolda iseniz bariyer tarafında bekleyin; akan trafikten uzak durun.',
+  },
+  {
+    title: 'Konum ve durumu WhatsApp’tan ilet',
+    copy: 'Mahalle, cadde veya canlı konum ile araçtaki sorunu yazın.',
+  },
+];
+---
+<section class="section" id="ilk-60" aria-labelledby="ilk-60-title">
+  <div class="wrap">
+    <div class="section-header">
+      <p class="section-kicker">
+        <span class="kicker-num">BÖLÜM 02</span>
+        <span class="kicker-sep">//</span>
+        <span>YOL KENARI GÜVENLİĞİ</span>
+      </p>
+      <h2 id="ilk-60-title">
+        Arızada ilk <em class="serif-em">60 saniye</em>
+      </h2>
+      <p class="section-lead">
+        Yardım gelene kadar yapılacaklar kısa ve nettir. Adımları işaretleyin; ardından çekici talebine geçin.
+      </p>
+    </div>
+
+    <div class="check-shell glass-panel">
+      <div class="check-list" role="group" aria-label="Arızada ilk 60 saniye kontrol listesi">
+        {checks.map((item, i) => (
+          <button class="check-item" type="button" data-check aria-pressed="false">
+            <span class="check-box" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <span class="check-copy">
+              <strong>{item.title}</strong>
+              <span>{item.copy}</span>
+            </span>
+          </button>
+        ))}
+      </div>
+
+      <aside class="check-side">
+        <div class="check-side-head">
+          <p class="check-side-kicker">Güvenlik durumu</p>
+          <h3>İlerleme</h3>
+        </div>
+        <div class="progress-label">
+          <span>Tamamlanan</span>
+          <span class="phone-mono" data-check-count>0 / 4</span>
+        </div>
+        <div
+          class="progress-bar"
+          role="progressbar"
+          aria-valuemin="0"
+          aria-valuemax="4"
+          aria-valuenow="0"
+          data-check-progress
+        >
+          <div class="progress-bar-fill" data-check-bar></div>
+        </div>
+        <p class="check-side-note">
+          Dört adım tamamlanınca veya acilse doğrudan arayın. Konum ve durum sevk asistanında hazırlanır.
+        </p>
+        <div class="check-side-actions">
+          <a class="btn btn-lime" href="#sevk">Güvendeyim, çekici çağır</a>
+          <a class="btn btn-cobalt" href={PHONE_TEL}>
+            Hemen Ara · <span class="phone-mono">{PHONE_DISPLAY}</span>
+          </a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>

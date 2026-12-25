@@ -1,0 +1,371 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { PHONE_DISPLAY } from '../lib/site';
+
+const title = 'OG · ERDEMİR Oto Kurtarma';
+const description = 'Open Graph kartı';
+---
+<Layout title={title} description={description} ogMode>
+  <main class="og-frame">
+    <div class="og-grid" aria-hidden="true"></div>
+    <header class="og-top">
+      <div class="og-brand">
+        <svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#0a1426"></rect>
+          <rect x="6" y="6" width="52" height="52" rx="10" fill="#0052ff"></rect>
+          <path d="M16 16h32v5.5H22.5v7H44v5.5H22.5v7H49V46H16V16z" fill="#f5f8ff"></path>
+          <rect x="48" y="10" width="8" height="8" rx="2" fill="#c2ff2e"></rect>
+        </svg>
+        <div>
+          <div class="og-name">ERDEMİR</div>
+          <div class="og-sub">OTO KURTARMA</div>
+        </div>
+      </div>
+      <div class="og-live"><span class="status-dot"></span>7/24 AÇIK</div>
+    </header>
+
+    <div class="og-main">
+      <div class="og-copy">
+        <p class="og-kicker">ÜÇEVLER · NİLÜFER / BURSA</p>
+        <h1>
+          Yolda mı kaldınız?
+          <em>Yoldayız.</em>
+        </h1>
+        <p class="og-lead">Üçevler’den Nilüfer ve Bursa yollarına 7/24 oto kurtarma.</p>
+        <div class="og-cta">{PHONE_DISPLAY}</div>
+      </div>
+
+      <aside class="og-hud" aria-hidden="true">
+        <div class="og-hud-corner og-tl"></div>
+        <div class="og-hud-corner og-tr"></div>
+        <div class="og-hud-corner og-bl"></div>
+        <div class="og-hud-corner og-br"></div>
+        <div class="og-hud-top">
+          <span class="og-hud-tag"><span class="status-dot"></span>KAYAR KASA MODELİ</span>
+          <span class="og-hud-coord">NİLÜFER · 16270</span>
+        </div>
+        <svg class="og-truck" viewBox="0 0 520 360" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <radialGradient id="og-glow" cx="58%" cy="54%" r="46%">
+              <stop offset="0%" stop-color="#0052FF" stop-opacity="0.45" />
+              <stop offset="55%" stop-color="#0F2038" stop-opacity="0.2" />
+              <stop offset="100%" stop-color="#040812" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="og-horizon" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#0052FF" stop-opacity="0" />
+              <stop offset="55%" stop-color="#3B82FF" stop-opacity="0.55" />
+              <stop offset="80%" stop-color="#C2FF2E" stop-opacity="0.28" />
+              <stop offset="100%" stop-color="#0052FF" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <rect width="520" height="360" fill="#040812" />
+          <rect width="520" height="360" fill="url(#og-glow)" />
+          <line x1="0" y1="148" x2="520" y2="148" stroke="url(#og-horizon)" stroke-width="1.2" />
+          <g stroke="#3B82FF" stroke-opacity="0.18" stroke-width="1" fill="none">
+            <line x1="310" y1="148" x2="40" y2="350" />
+            <line x1="310" y1="148" x2="140" y2="350" />
+            <line x1="310" y1="148" x2="240" y2="350" />
+            <line x1="310" y1="148" x2="310" y2="350" />
+            <line x1="310" y1="148" x2="400" y2="350" />
+            <line x1="310" y1="148" x2="500" y2="290" />
+            <line x1="0" y1="200" x2="520" y2="200" />
+            <line x1="0" y1="248" x2="520" y2="248" />
+            <line x1="0" y1="300" x2="520" y2="300" />
+          </g>
+          <!-- Fully inset kayar kasa: ≥12% pad all sides, beacon flush on cab roof -->
+          <g fill="none" stroke-linejoin="round" stroke-linecap="round" transform="translate(12 8)">
+            <path d="M78 228 L188 200 L318 220 L198 254 Z" stroke="#3B82FF" stroke-width="2" fill="rgba(8,22,46,0.55)" />
+            <path d="M78 228 L198 254 L198 268 L78 242 Z" stroke="#2563EB" stroke-width="1.5" fill="rgba(4,12,28,0.7)" />
+            <path d="M318 220 L198 254 L198 268 L318 234 Z" stroke="#1D4ED8" stroke-width="1.5" fill="rgba(6,18,40,0.65)" />
+            <path d="M64 248 L78 228 L78 242 L64 260 Z" stroke="#60A5FA" stroke-width="1.7" fill="rgba(10,30,66,0.5)" />
+            <path d="M64 248 L64 260 L198 268 L198 254 Z" stroke="#3B82FF" stroke-width="1.2" opacity="0.7" />
+            <path d="M112 220 L218 246" stroke="#60A5FA" stroke-width="1" opacity="0.5" />
+            <path d="M148 210 L250 236" stroke="#60A5FA" stroke-width="1" opacity="0.42" />
+            <path d="M184 204 L280 228" stroke="#60A5FA" stroke-width="1" opacity="0.38" />
+            <path d="M278 212 L318 220 L318 176 L278 168 Z" stroke="#60A5FA" stroke-width="1.9" fill="rgba(15,40,88,0.45)" />
+            <path d="M278 168 L318 176 L318 184 L278 176 Z" stroke="#93C5FD" stroke-width="1.3" />
+            <path d="M318 220 L388 234 L396 200 L366 172 L328 168 L318 180 Z" stroke="#93C5FD" stroke-width="2" fill="rgba(12,36,78,0.58)" />
+            <path d="M328 168 L366 172 L378 192 L338 188 Z" stroke="#BFDBFE" stroke-width="1.4" fill="rgba(59,130,255,0.18)" />
+            <path d="M388 234 L396 200 L396 212 L388 246 Z" stroke="#60A5FA" stroke-width="1.4" />
+            <path d="M388 234 L416 240 L422 218 L396 200" stroke="#BFDBFE" stroke-width="1.9" />
+            <path d="M406 232 L418 236" stroke="#C2FF2E" stroke-width="2.4" opacity="0.95" />
+            <path d="M128 214 L218 192 L260 202 L242 224 L148 240 Z" stroke="#BAE6FD" stroke-width="1.4" fill="rgba(16,48,108,0.28)" />
+            <path d="M164 206 L204 194 L226 200 L196 212 Z" stroke="#E0F2FE" stroke-width="1.1" opacity="0.75" />
+            <ellipse cx="118" cy="262" rx="14" ry="7.5" stroke="#60A5FA" stroke-width="1.7" fill="#040812" />
+            <ellipse cx="188" cy="272" rx="14" ry="7.5" stroke="#60A5FA" stroke-width="1.7" fill="#040812" />
+            <ellipse cx="292" cy="248" rx="13" ry="7" stroke="#60A5FA" stroke-width="1.7" fill="#040812" />
+            <ellipse cx="366" cy="256" rx="13" ry="7" stroke="#93C5FD" stroke-width="1.7" fill="#040812" />
+            <!-- Beacon flush on cab roof (cab roof ≈ y=168) -->
+            <rect x="338" y="158" width="28" height="10" rx="2.5" fill="#C2FF2E" fill-opacity="0.95" />
+            <rect x="342" y="156" width="20" height="3" rx="1.5" fill="#E8FF8A" fill-opacity="0.85" />
+            <path d="M298 178 L228 204" stroke="#C2FF2E" stroke-width="1.3" stroke-dasharray="4 3" opacity="0.85" />
+          </g>
+        </svg>
+        <div class="og-hud-bottom">
+          <span>ANA ARTERLER · D200 · O-5</span>
+          <span class="og-hud-lime">7/24 DOĞRUDAN</span>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="og-foot">
+      <span>5,0 / 5 · 2 Google değerlendirmesi</span>
+      <span>Üçevler · Küçük Sanayi</span>
+    </footer>
+  </main>
+</Layout>
+
+<style is:global>
+  html,
+  body,
+  body.og-body {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 1200px !important;
+    height: 630px !important;
+    overflow: hidden !important;
+    background: #040812 !important;
+  }
+
+  .og-frame {
+    position: relative;
+    box-sizing: border-box;
+    width: 1200px;
+    height: 630px;
+    padding: 32px 40px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    background:
+      radial-gradient(55% 48% at 86% 42%, rgba(0, 82, 255, 0.28), transparent 68%),
+      linear-gradient(180deg, #0a1426 0%, #040812 100%);
+    color: #f5f8ff;
+    font-family: Inter, 'Segoe UI', sans-serif;
+    overflow: hidden;
+  }
+
+  .og-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(96, 165, 250, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(96, 165, 250, 0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+  }
+
+  .og-top,
+  .og-main,
+  .og-foot {
+    position: relative;
+    z-index: 1;
+  }
+
+  .og-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(96, 165, 250, 0.22);
+    padding-bottom: 14px;
+    flex: 0 0 auto;
+  }
+
+  .og-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .og-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+
+  .og-sub {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    color: #8ea6cb;
+    margin-top: 4px;
+  }
+
+  .og-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: #c2ff2e;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(194, 255, 46, 0.34);
+    background: rgba(4, 8, 18, 0.72);
+    white-space: nowrap;
+  }
+
+  .og-main {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 28px;
+    align-items: stretch;
+    min-height: 0;
+  }
+
+  .og-copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .og-kicker {
+    margin: 0 0 12px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    color: #60a5fa;
+  }
+
+  .og-copy h1 {
+    margin: 0 0 14px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 52px;
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.045em;
+    max-width: 11ch;
+  }
+
+  .og-copy h1 em {
+    display: block;
+    margin-top: 0.06em;
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    color: #c2ff2e;
+    letter-spacing: 0.02em;
+    font-synthesis: none;
+  }
+
+  .og-lead {
+    margin: 0 0 22px;
+    font-size: 18px;
+    line-height: 1.45;
+    color: #b4c5df;
+    max-width: 34ch;
+  }
+
+  .og-cta {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    min-height: 48px;
+    padding: 0 22px;
+    border-radius: 14px;
+    background: #0052ff;
+    color: #f5f8ff;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+
+  .og-hud {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid rgba(96, 165, 250, 0.3);
+    background: linear-gradient(180deg, rgba(7, 14, 28, 0.92), rgba(4, 8, 18, 0.98));
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(191, 219, 254, 0.08);
+  }
+
+  .og-hud-corner {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    z-index: 3;
+  }
+
+  .og-tl { top: 10px; left: 10px; border-top: 1.5px solid rgba(194, 255, 46, 0.55); border-left: 1.5px solid rgba(194, 255, 46, 0.55); }
+  .og-tr { top: 10px; right: 10px; border-top: 1.5px solid rgba(194, 255, 46, 0.55); border-right: 1.5px solid rgba(194, 255, 46, 0.55); }
+  .og-bl { bottom: 10px; left: 10px; border-bottom: 1.5px solid rgba(96, 165, 250, 0.55); border-left: 1.5px solid rgba(96, 165, 250, 0.55); }
+  .og-br { bottom: 10px; right: 10px; border-bottom: 1.5px solid rgba(96, 165, 250, 0.55); border-right: 1.5px solid rgba(96, 165, 250, 0.55); }
+
+  .og-hud-top {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 14px 0;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+  }
+
+  .og-hud-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 11px;
+    border-radius: 999px;
+    background: rgba(4, 8, 18, 0.88);
+    border: 1px solid rgba(96, 165, 250, 0.28);
+    white-space: nowrap;
+  }
+
+  .og-hud-coord {
+    padding: 6px 11px;
+    border-radius: 999px;
+    color: #8ea6cb;
+    background: rgba(4, 8, 18, 0.88);
+    border: 1px solid rgba(96, 165, 250, 0.2);
+    white-space: nowrap;
+  }
+
+  .og-truck {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    display: block;
+  }
+
+  .og-hud-bottom {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 16px 14px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: #8ea6cb;
+    background: linear-gradient(180deg, transparent, rgba(4, 8, 18, 0.88));
+    border-top: 1px solid rgba(96, 165, 250, 0.14);
+  }
+
+  .og-hud-lime {
+    color: #c2ff2e;
+  }
+
+  .og-foot {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: #8ea6cb;
+    border-top: 1px solid rgba(96, 165, 250, 0.18);
+    padding-top: 12px;
+  }
+</style>
