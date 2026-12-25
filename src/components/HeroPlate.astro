@@ -1,0 +1,143 @@
+---
+/** Full-bleed architectural cutaway — hydraulic flatbed recovery vehicle */
+---
+<div class="hero-plate" data-hero-plate>
+  <div class="hero-plate-meta">
+    <span><b>LEVHA 01</b> · Kayar kasa şeması</span>
+    <span class="plate-live"><span class="status-dot" aria-hidden="true"></span>7/24 açık</span>
+  </div>
+  <svg
+    class="hero-plate-svg"
+    viewBox="0 0 640 460"
+    role="img"
+    aria-labelledby="plate-title plate-desc"
+  >
+    <title id="plate-title">Hidrolik kayar kasa kurtarma aracı teknik şeması</title>
+    <desc id="plate-desc">
+      Üçevler üssünden yönlendirilen kayar kasa çekici için izometrik teknik çizim:
+      platform, kabin, emniyet ışığı ve şerit perspektif işaretleri.
+    </desc>
+
+    <defs>
+      <pattern id="plate-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+        <path d="M24 0H0V24" fill="none" stroke="#E6EAF0" stroke-width="1"></path>
+      </pattern>
+      <linearGradient id="deck-grad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#0047CC"></stop>
+        <stop offset="100%" stop-color="#062A6E"></stop>
+      </linearGradient>
+      <linearGradient id="cabin-grad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#1A2332"></stop>
+        <stop offset="100%" stop-color="#08101C"></stop>
+      </linearGradient>
+      <filter id="soft-glow" x="-40%" y="-40%" width="180%" height="180%">
+        <feGaussianBlur stdDeviation="4" result="b"></feGaussianBlur>
+        <feMerge>
+          <feMergeNode in="b"></feMergeNode>
+          <feMergeNode in="SourceGraphic"></feMergeNode>
+        </feMerge>
+      </filter>
+    </defs>
+
+    <rect width="640" height="460" fill="#FFFFFF"></rect>
+    <rect width="640" height="460" fill="url(#plate-grid)"></rect>
+
+    <!-- Lane perspective -->
+    <g class="parallax-layer" data-parallax="0.08" fill="none" stroke="#D4DAE3" stroke-width="1">
+      <path d="M40 390 L280 250 L600 250"></path>
+      <path d="M80 410 L300 270 L600 270" stroke-dasharray="6 8"></path>
+      <path d="M20 360 L260 230"></path>
+      <path d="M120 420 L320 290"></path>
+    </g>
+
+    <!-- Dimension rails -->
+    <g class="parallax-layer" data-parallax="0.04" font-family="IBM Plex Mono, monospace" font-size="10" fill="#5A6575">
+      <path d="M72 88 H568" stroke="#D4DAE3" stroke-width="1"></path>
+      <path d="M72 82 V94 M568 82 V94" stroke="#08101C" stroke-width="1"></path>
+      <text x="320" y="78" text-anchor="middle" letter-spacing="1.5">PLATFORM · TEKNİK LEVHA</text>
+      <path d="M58 120 V360" stroke="#D4DAE3" stroke-width="1"></path>
+      <path d="M52 120 H64 M52 360 H64" stroke="#08101C" stroke-width="1"></path>
+      <text transform="translate(42 250) rotate(-90)" text-anchor="middle" letter-spacing="1.2">YÜKLEME EKSENİ</text>
+    </g>
+
+    <!-- Ground shadow -->
+    <ellipse cx="340" cy="372" rx="210" ry="18" fill="#08101C" opacity="0.06"></ellipse>
+
+    <!-- Flatbed truck isometric group -->
+    <g class="parallax-layer" data-parallax="0.18" transform="translate(40 20)">
+      <!-- Trailer deck (isometric-ish) -->
+      <path d="M160 280 L420 220 L520 260 L260 330 Z" fill="url(#deck-grad)"></path>
+      <path d="M160 280 L260 330 L260 348 L160 298 Z" fill="#062A6E"></path>
+      <path d="M260 330 L520 260 L520 278 L260 348 Z" fill="#0039A6"></path>
+
+      <!-- Deck rails / rollers -->
+      <g stroke="#D2FF28" stroke-width="1.2" opacity="0.85">
+        <path d="M190 278 L430 228"></path>
+        <path d="M205 288 L445 238"></path>
+        <path d="M220 298 L460 248"></path>
+        <path d="M235 308 L475 258"></path>
+      </g>
+
+      <!-- Hydraulic ram -->
+      <path d="M250 300 L310 250" stroke="#08101C" stroke-width="6" stroke-linecap="round"></path>
+      <path d="M250 300 L310 250" stroke="#E6EAF0" stroke-width="2.5" stroke-linecap="round"></path>
+      <circle cx="250" cy="300" r="5" fill="#D2FF28"></circle>
+      <circle cx="310" cy="250" r="4" fill="#F6F7F9"></circle>
+
+      <!-- Cab -->
+      <path d="M118 248 L160 230 L196 248 L196 292 L154 318 L118 292 Z" fill="url(#cabin-grad)"></path>
+      <path d="M128 252 L160 238 L186 252 L160 266 Z" fill="#4A90E8" opacity="0.55"></path>
+      <path d="M118 248 L154 274 L154 318 L118 292 Z" fill="#0B1524"></path>
+      <rect x="168" y="268" width="14" height="8" fill="#D2FF28" opacity="0.9"></rect>
+
+      <!-- Beacon -->
+      <g filter="url(#soft-glow)">
+        <circle cx="178" cy="226" r="14" fill="#D2FF28" opacity="0.18"></circle>
+        <circle cx="178" cy="226" r="7" fill="#D2FF28" opacity="0.35"></circle>
+        <circle cx="178" cy="226" r="3.5" fill="#D2FF28"></circle>
+      </g>
+
+      <!-- Wheels -->
+      <g>
+        <ellipse cx="148" cy="318" rx="18" ry="10" fill="#08101C"></ellipse>
+        <ellipse cx="148" cy="316" rx="11" ry="6" fill="#2A3444"></ellipse>
+        <ellipse cx="236" cy="342" rx="18" ry="10" fill="#08101C"></ellipse>
+        <ellipse cx="236" cy="340" rx="11" ry="6" fill="#2A3444"></ellipse>
+        <ellipse cx="420" cy="292" rx="16" ry="9" fill="#08101C"></ellipse>
+        <ellipse cx="420" cy="290" rx="10" ry="5" fill="#2A3444"></ellipse>
+        <ellipse cx="470" cy="278" rx="16" ry="9" fill="#08101C"></ellipse>
+        <ellipse cx="470" cy="276" rx="10" ry="5" fill="#2A3444"></ellipse>
+      </g>
+
+      <!-- Car silhouette on deck -->
+      <g opacity="0.92">
+        <path d="M300 248 L360 232 L410 248 L400 268 L310 282 Z" fill="#F6F7F9" stroke="#08101C" stroke-width="1.2"></path>
+        <path d="M318 246 L348 236 L378 246 L348 256 Z" fill="#0047CC" opacity="0.35"></path>
+        <circle cx="328" cy="274" r="7" fill="#08101C"></circle>
+        <circle cx="382" cy="262" r="7" fill="#08101C"></circle>
+      </g>
+    </g>
+
+    <!-- Callouts -->
+    <g class="parallax-layer" data-parallax="0.1" font-family="IBM Plex Mono, monospace" font-size="10" fill="#08101C">
+      <path d="M470 140 L510 140 L530 168" fill="none" stroke="#0047CC" stroke-width="1"></path>
+      <text x="470" y="132" text-anchor="end" letter-spacing="0.8">EMNİYET IŞIĞI</text>
+      <path d="M400 360 L440 390 L520 390" fill="none" stroke="#0047CC" stroke-width="1"></path>
+      <text x="528" y="394" letter-spacing="0.8">KAYAR KASA</text>
+      <path d="M210 200 L170 160 L110 160" fill="none" stroke="#0047CC" stroke-width="1"></path>
+      <text x="106" y="156" text-anchor="end" letter-spacing="0.8">KABİN</text>
+    </g>
+
+    <!-- Corner marks -->
+    <g stroke="#08101C" stroke-width="1" fill="none">
+      <path d="M16 32 V16 H32"></path>
+      <path d="M608 16 H624 V32"></path>
+      <path d="M16 428 V444 H32"></path>
+      <path d="M608 444 H624 V428"></path>
+    </g>
+
+    <text x="24" y="448" font-family="IBM Plex Mono, monospace" font-size="9" fill="#7A8494" letter-spacing="1.5">
+      ÜÇEVLER ATELIER · NİLÜFER / BURSA
+    </text>
+  </svg>
+</div>
