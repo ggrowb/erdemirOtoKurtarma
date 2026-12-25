@@ -3,19 +3,21 @@ import BrandMark from './BrandMark.astro';
 import { PHONE_DISPLAY, PHONE_TEL } from '../lib/site';
 ---
 <header class="site-header">
+  <div class="hazard hazard-header" aria-hidden="true"></div>
   <div class="wrap header-inner">
-    <a href="#icerik" aria-label="ERDEMİR OTO KURTARMA ana sayfa">
-      <BrandMark />
+    <a class="brand-link" href="#icerik" aria-label="ERDEMİR OTO KURTARMA ana sayfa">
+      <BrandMark inverted />
     </a>
     <nav class="nav-desktop" aria-label="Sayfa içi menü">
       <a href="#hizmetler">Hizmetler</a>
-      <a href="#nasil-calisir">Nasıl Çalışır</a>
+      <a href="#ilk-60">İlk 60 sn</a>
+      <a href="#sevk">Sevk</a>
       <a href="#bolgeler">Bölgeler</a>
       <a href="#sss">SSS</a>
     </nav>
     <div class="header-actions">
-      <span class="status-pill"><span class="status-dot" aria-hidden="true"></span>7/24</span>
-      <a class="btn btn-cobalt header-call" href={PHONE_TEL}>
+      <span class="status-pill"><span class="status-dot" aria-hidden="true"></span>7/24 AÇIK</span>
+      <a class="btn btn-lime header-call" href={PHONE_TEL}>
         <span class="phone-mono">{PHONE_DISPLAY}</span>
       </a>
       <button
@@ -26,34 +28,23 @@ import { PHONE_DISPLAY, PHONE_TEL } from '../lib/site';
         data-menu-toggle
       >
         <span class="visually-hidden">Menüyü aç</span>
-        <span aria-hidden="true"></span>
+        <span class="menu-bars" aria-hidden="true"></span>
       </button>
     </div>
   </div>
 </header>
 <div class="drawer" id="mobil-menu" data-drawer hidden>
   <nav class="drawer-panel" aria-label="Mobil menü">
-    <a href="#hizmetler">Hizmetler</a>
-    <a href="#nasil-calisir">Nasıl Çalışır</a>
-    <a href="#bolgeler">Bölgeler</a>
-    <a href="#sss">SSS</a>
-    <a href="#sevk">Hızlı sevk</a>
-    <a class="btn btn-cobalt" href={PHONE_TEL}>Hemen Ara · {PHONE_DISPLAY}</a>
+    <div class="drawer-top">
+      <p class="drawer-kicker">ERDEMİR · NİLÜFER</p>
+      <button class="menu-close" type="button" data-menu-close>Kapat</button>
+    </div>
+    <a href="#hizmetler"><span>01</span>Hizmetler</a>
+    <a href="#ilk-60"><span>02</span>İlk 60 saniye</a>
+    <a href="#sevk"><span>03</span>Sevk masası</a>
+    <a href="#nasil-calisir"><span>04</span>Nasıl çalışır</a>
+    <a href="#bolgeler"><span>05</span>Bölgeler</a>
+    <a href="#sss"><span>06</span>Sık sorulanlar</a>
+    <a class="btn btn-lime" href={PHONE_TEL}>Hemen Ara · {PHONE_DISPLAY}</a>
   </nav>
 </div>
-<style>
-  .visually-hidden {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
-  }
-  .site-header .brand {
-    display: inline-flex;
-  }
-</style>
