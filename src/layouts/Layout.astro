@@ -1,0 +1,70 @@
+---
+import '../styles/global.css';
+import { BUSINESS_NAME, SHORT_MARK, assetUrl } from '../lib/site';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const favicon = assetUrl('favicon.svg', base);
+const ogImagePath = assetUrl('og-image.png', base);
+const ogImage = Astro.site ? new URL(ogImagePath, Astro.site).href : ogImagePath;
+const canonical = Astro.site ? new URL(base, Astro.site).href : undefined;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': ['AutoRepair', 'EmergencyService'],
+  name: BUSINESS_NAME,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Üçevler, 11. Sk. Sanayi sitesi No:13 Blok no:42',
+    postalCode: '16270',
+    addressLocality: 'Nilüfer',
+    addressRegion: 'Bursa',
+    addressCountry: 'TR',
+  },
+  telephone: '+905362565644',
+  openingHours: 'Mo-Su 00:00-23:59',
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: '5.0',
+    ratingCount: 2,
+  },
+};
+---
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <link rel="icon" type="image/svg+xml" href={favicon} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content={`${SHORT_MARK} — Nilüfer / Bursa 7/24 oto kurtarma`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#icerik">İçeriğe geç</a>
+    <slot />
+  </body>
+</html>
