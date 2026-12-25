@@ -1,21 +1,39 @@
 ---
 import BrandMark from './BrandMark.astro';
-import { PHONE_DISPLAY, PHONE_TEL } from '../lib/site';
+import { PHONE_DISPLAY, PHONE_TEL, waUrl } from '../lib/site';
+
+const navLinks = [
+  { href: '#nasil-calisir', label: 'Yükleme Süreci' },
+  { href: '#hizmetler', label: 'Hizmetler' },
+  { href: '#bolgeler', label: 'Bölgeler' },
+  { href: '#sevk', label: 'Sevk Asistanı' },
+  { href: '#sss', label: 'SSS' },
+];
 ---
-<header class="site-header">
+<header class="site-header" data-site-header>
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-bar" data-scroll-progress></div>
+  </div>
   <div class="wrap header-inner">
-    <a href="#icerik" aria-label="ERDEMİR OTO KURTARMA ana sayfa">
-      <BrandMark />
+    <a class="brand-link" href="#icerik" aria-label="ERDEMİR OTO KURTARMA ana sayfa">
+      <BrandMark idPrefix="hdr" />
     </a>
+
     <nav class="nav-desktop" aria-label="Sayfa içi menü">
-      <a href="#hizmetler">Hizmetler</a>
-      <a href="#nasil-calisir">Nasıl Çalışır</a>
-      <a href="#bolgeler">Bölgeler</a>
-      <a href="#sss">SSS</a>
+      {navLinks.map((item) => (
+        <a href={item.href} data-nav-link={item.href.slice(1)}>{item.label}</a>
+      ))}
     </nav>
+
     <div class="header-actions">
-      <span class="status-pill"><span class="status-dot" aria-hidden="true"></span>7/24</span>
+      <span class="status-pill" aria-label="7/24 açık">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>7/24 AÇIK</span>
+      </span>
       <a class="btn btn-cobalt header-call" href={PHONE_TEL}>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+        </svg>
         <span class="phone-mono">{PHONE_DISPLAY}</span>
       </a>
       <button
@@ -23,37 +41,57 @@ import { PHONE_DISPLAY, PHONE_TEL } from '../lib/site';
         type="button"
         aria-expanded="false"
         aria-controls="mobil-menu"
+        aria-label="Menüyü aç"
         data-menu-toggle
       >
-        <span class="visually-hidden">Menüyü aç</span>
-        <span aria-hidden="true"></span>
+        <span class="menu-bars" aria-hidden="true"></span>
       </button>
     </div>
   </div>
 </header>
+
 <div class="drawer" id="mobil-menu" data-drawer hidden>
   <nav class="drawer-panel" aria-label="Mobil menü">
-    <a href="#hizmetler">Hizmetler</a>
-    <a href="#nasil-calisir">Nasıl Çalışır</a>
-    <a href="#bolgeler">Bölgeler</a>
-    <a href="#sss">SSS</a>
-    <a href="#sevk">Hızlı sevk</a>
-    <a class="btn btn-cobalt" href={PHONE_TEL}>Hemen Ara · {PHONE_DISPLAY}</a>
+    <div class="drawer-status">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span>ÜÇEVLER · KÜÇÜK SANAYİ · 7/24 AÇIK</span>
+    </div>
+    {navLinks.map((item) => (
+      <a class="drawer-link" href={item.href}>{item.label}</a>
+    ))}
+    <div class="drawer-ctas">
+      <a class="btn btn-cobalt" href={PHONE_TEL}>
+        <span>Hemen Ara ·</span>
+        <span class="phone-mono">{PHONE_DISPLAY}</span>
+      </a>
+      <a class="btn btn-wa" href={waUrl()} data-wa-drawer>WhatsApp’tan Konum Gönder</a>
+    </div>
   </nav>
 </div>
-<style>
-  .visually-hidden {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
-  }
-  .site-header .brand {
-    display: inline-flex;
-  }
-</style>
+
+<nav class="chapter-rail" aria-label="Bölüm rehberi">
+  <a href="#icerik" data-rail-link="icerik" aria-label="Giriş">
+    <span class="rail-dot"></span>
+    <span class="rail-label">01 · Giriş</span>
+  </a>
+  <a href="#nasil-calisir" data-rail-link="nasil-calisir" aria-label="Yükleme Süreci">
+    <span class="rail-dot"></span>
+    <span class="rail-label">02 · Yükleme</span>
+  </a>
+  <a href="#hizmetler" data-rail-link="hizmetler" aria-label="Hizmetler">
+    <span class="rail-dot"></span>
+    <span class="rail-label">03 · Hizmetler</span>
+  </a>
+  <a href="#bolgeler" data-rail-link="bolgeler" aria-label="Bölgeler">
+    <span class="rail-dot"></span>
+    <span class="rail-label">04 · Bölgeler</span>
+  </a>
+  <a href="#sevk" data-rail-link="sevk" aria-label="Sevk Asistanı">
+    <span class="rail-dot"></span>
+    <span class="rail-label">05 · Asistan</span>
+  </a>
+  <a href="#sss" data-rail-link="sss" aria-label="SSS">
+    <span class="rail-dot"></span>
+    <span class="rail-label">06 · SSS</span>
+  </a>
+</nav>

@@ -1,6 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="ERDEMİR">
-  <rect width="64" height="64" rx="14" fill="#0B192C"/>
-  <rect x="8" y="8" width="48" height="48" rx="10" fill="#0052CC"/>
-  <path d="M18 18h28v6H24v6h18v6H24v6h22v6H18V18z" fill="#F4F7FA"/>
-  <circle cx="48" cy="16" r="5" fill="#B7F026"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="ERDEMİR OTO KURTARMA">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0A1426"/>
+      <stop offset="100%" stop-color="#040812"/>
+    </linearGradient>
+    <linearGradient id="core" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3B82FF"/>
+      <stop offset="100%" stop-color="#0052FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#bg)"/>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="14.5" fill="none" stroke="#3B82FF" stroke-opacity="0.35" stroke-width="1.5"/>
+  <rect x="9" y="9" width="46" height="46" rx="11" fill="url(#core)"/>
+  <path d="M19 19h26v5.5H25v5.5h17v5.5H25v5.5h20.5V46.5H19V19z" fill="#F5F8FF"/>
+  <circle cx="48" cy="16" r="5" fill="#C2FF2E"/>
+  <circle cx="48" cy="16" r="7.5" fill="none" stroke="#C2FF2E" stroke-opacity="0.4" stroke-width="1.2"/>
 </svg>
