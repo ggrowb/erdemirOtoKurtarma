@@ -1,0 +1,230 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { PHONE_DISPLAY, SHORT_MARK } from '../lib/site';
+
+const title = 'OG · ERDEMİR Oto Kurtarma';
+const description = 'Open Graph kartı';
+---
+<Layout title={title} description={description} ogMode>
+  <main class="og-frame">
+    <div class="og-grid" aria-hidden="true"></div>
+    <header class="og-top">
+      <div class="og-brand">
+        <svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" fill="#08101C"></rect>
+          <rect x="6" y="6" width="52" height="52" fill="#0047CC"></rect>
+          <path d="M16 16h32v5.5H22.5v7H44v5.5H22.5v7H49V46H16V16z" fill="#F6F7F9"></path>
+          <rect x="48" y="10" width="8" height="8" fill="#D2FF28"></rect>
+        </svg>
+        <div>
+          <div class="og-name">ERDEMİR</div>
+          <div class="og-sub">OTO KURTARMA</div>
+        </div>
+      </div>
+      <div class="og-live"><span class="status-dot"></span>7/24 AÇIK</div>
+    </header>
+
+    <div class="og-main">
+      <div class="og-copy">
+        <p class="og-kicker">ÜÇEVLER ATELIER · NİLÜFER / BURSA</p>
+        <h1>Üçevler’den Nilüfer yollarına <em>7/24 oto kurtarma</em></h1>
+        <p class="og-lead">Küçük Sanayi üssünden çekici ve yol yardımı.</p>
+        <div class="og-cta">{PHONE_DISPLAY}</div>
+      </div>
+
+      <aside class="og-plate" aria-hidden="true">
+        <svg viewBox="0 0 360 280" width="100%" height="100%">
+          <rect width="360" height="280" fill="#FFFFFF"></rect>
+          <g fill="none" stroke="#E6EAF0" stroke-width="1">
+            <path d="M0 40 H360 M0 80 H360 M0 120 H360 M40 0 V280 M80 0 V280 M120 0 V280"></path>
+          </g>
+          <path d="M48 200 L190 155 L290 188 L148 242 Z" fill="#0047CC"></path>
+          <path d="M48 200 L148 242 L148 255 L48 213 Z" fill="#062A6E"></path>
+          <path d="M290 188 L148 242 L148 255 L290 201 Z" fill="#0039A6"></path>
+          <path d="M36 168 L68 152 L96 168 L96 204 L64 224 L36 204 Z" fill="#08101C"></path>
+          <path d="M48 172 L68 160 L88 172 L68 184 Z" fill="#4A90E8" opacity="0.45"></path>
+          <circle cx="78" cy="146" r="10" fill="#D2FF28" opacity="0.25"></circle>
+          <circle cx="78" cy="146" r="4" fill="#D2FF28"></circle>
+          <ellipse cx="58" cy="220" rx="12" ry="7" fill="#08101C"></ellipse>
+          <ellipse cx="130" cy="248" rx="12" ry="7" fill="#08101C"></ellipse>
+          <ellipse cx="240" cy="210" rx="11" ry="6" fill="#08101C"></ellipse>
+          <text x="18" y="26" font-family="IBM Plex Mono, monospace" font-size="10" fill="#5A6575" letter-spacing="1.5">LEVHA 01 · KAYAR KASA</text>
+          <text x="18" y="264" font-family="IBM Plex Mono, monospace" font-size="9" fill="#7A8494" letter-spacing="1">{SHORT_MARK}</text>
+        </svg>
+      </aside>
+    </div>
+
+    <footer class="og-foot">
+      <span>5,0 / 5 · 2 Google değerlendirmesi</span>
+      <span>Üçevler · Küçük Sanayi</span>
+    </footer>
+  </main>
+</Layout>
+
+<style is:global>
+  html,
+  body,
+  body.og-body {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 1200px !important;
+    height: 630px !important;
+    overflow: hidden !important;
+    background: #f6f7f9 !important;
+  }
+
+  .og-frame {
+    position: relative;
+    box-sizing: border-box;
+    width: 1200px;
+    height: 630px;
+    padding: 36px 44px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    background: linear-gradient(180deg, #ffffff 0%, #f6f7f9 100%);
+    color: #08101c;
+    font-family: Inter, 'Segoe UI', sans-serif;
+    overflow: hidden;
+  }
+
+  .og-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(8, 16, 28, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(8, 16, 28, 0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+  }
+
+  .og-top,
+  .og-main,
+  .og-foot {
+    position: relative;
+    z-index: 1;
+  }
+
+  .og-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e6eaf0;
+    padding-bottom: 16px;
+    flex: 0 0 auto;
+  }
+
+  .og-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .og-name {
+    font-family: Archivo, sans-serif;
+    font-weight: 750;
+    letter-spacing: 0.1em;
+    font-size: 1.1rem;
+  }
+
+  .og-sub {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    color: #5a6575;
+    margin-top: 3px;
+  }
+
+  .og-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #08101c;
+    color: #fff;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    padding: 10px 14px;
+  }
+
+  .og-main {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 36px;
+    align-items: center;
+  }
+
+  .og-kicker {
+    margin: 0 0 14px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    color: #0047cc;
+  }
+
+  .og-copy h1 {
+    margin: 0 0 14px;
+    font-family: Archivo, sans-serif;
+    font-weight: 750;
+    font-stretch: 90%;
+    font-size: 48px;
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+    max-width: 14ch;
+  }
+
+  .og-copy h1 em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+    color: #0047cc;
+  }
+
+  .og-lead {
+    margin: 0 0 22px;
+    font-size: 20px;
+    color: #5a6575;
+    max-width: 28ch;
+  }
+
+  .og-cta {
+    display: inline-flex;
+    align-items: center;
+    min-height: 52px;
+    padding: 0 22px;
+    background: #0047cc;
+    color: #fff;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+
+  .og-plate {
+    border: 1px solid #e6eaf0;
+    background: #fff;
+    height: 280px;
+    align-self: center;
+  }
+
+  .og-plate svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .og-foot {
+    flex: 0 0 auto;
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid #e6eaf0;
+    padding-top: 14px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: #5a6575;
+    text-transform: uppercase;
+  }
+</style>

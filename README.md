@@ -1,6 +1,8 @@
-# ERDEMİR Oto Kurtarma — demo önizleme
+# ERDEMİR Oto Kurtarma — Üçevler Atelier
 
 Nilüfer / Bursa için hazırlanmış tek sayfalık satış demosu. Astro 5, statik çıktı.
+
+**Üçevler Atelier** — Swiss editorial automotive magazine: chalk/titanium yüzey, karbon mürekkep tipografi (Archivo + Instrument Serif + IBM Plex Mono), kobalt manifesto bantları ve yalnızca canlı durum için signal lime.
 
 Bu bir GrowB Dijital önizlemesidir. Sayfa `noindex, nofollow` ile işaretlidir. İçerik yalnızca doğrulanmış işletme bilgilerini kullanır.
 
@@ -28,7 +30,23 @@ GitHub Pages (`ggrowb/erdemirOtoKurtarma`):
 ASTRO_BASE=/erdemirOtoKurtarma ASTRO_SITE=https://ggrowb.github.io npm run build
 ```
 
-`astro.config.mjs` `ASTRO_BASE` ve `ASTRO_SITE` değerlerini okur. `favicon.svg` ve `og-image.png` yolları `import.meta.env.BASE_URL` ile üretilir.
+`astro.config.mjs` `ASTRO_BASE` ve `ASTRO_SITE` değerlerini okur. `favicon.svg`, `og-image.png` ve `fonts.css` yolları `import.meta.env.BASE_URL` / `assetUrl()` ile üretilir. Tipografi `public/fonts` altında self-host edilir.
+
+## OG görseli
+
+```bash
+npm run build
+npm run og
+```
+
+`public/og-image.png` (1200×630) `/og/` sayfasından headless Chromium ile üretilir.
+
+## QA
+
+```bash
+npm run build
+ARTIFACTS_DIR=/opt/cursor/artifacts npm run qa
+```
 
 ## GitHub Pages’e taşıma
 
