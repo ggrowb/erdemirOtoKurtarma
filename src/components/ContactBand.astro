@@ -1,0 +1,71 @@
+---
+import {
+  ADDRESS,
+  BUSINESS_NAME,
+  DISTRICTS,
+  HOURS,
+  MAPS_URL,
+  PHONE_DISPLAY,
+  PHONE_TEL,
+  RATING,
+  RATING_COUNT,
+} from '../lib/site';
+---
+<section class="section section--light" id="iletisim">
+  <div class="wrap">
+    <p class="section-kicker reveal">Üs ve iletişim</p>
+    <h2 class="reveal">Nilüfer üssü, doğrulanmış bilgiler</h2>
+    <p class="section-lead reveal">
+      Kayıtlı adres Üçevler Küçük Sanayi’dedir. Aşağıdaki mahallelerden birini seçerek sevk formuna
+      dönebilirsiniz.
+    </p>
+    <div class="area-grid">
+      <article class="info-card reveal">
+        <h3>İşletme bilgileri</h3>
+        <ul class="nap-list">
+          <li>
+            <span>İşletme</span>
+            {BUSINESS_NAME}
+          </li>
+          <li>
+            <span>Adres</span>
+            {ADDRESS}
+          </li>
+          <li>
+            <span>Telefon / WhatsApp</span>
+            <a class="phone-mono" href={PHONE_TEL}>{PHONE_DISPLAY}</a>
+          </li>
+          <li>
+            <span>Çalışma saatleri</span>
+            {HOURS} · Pazartesi–Pazar
+          </li>
+        </ul>
+        <a class="btn btn-cobalt" href={MAPS_URL} target="_blank" rel="noopener noreferrer">
+          Google Maps’te yol tarifi
+        </a>
+        <div class="jump-chips" style="margin-top:18px">
+          <p class="chip-label">Mahalleden seç, forma dön</p>
+          <div class="chips">
+            {DISTRICTS.map((place) => (
+              <button class="chip" type="button" data-jump-place={place}>{place}</button>
+            ))}
+          </div>
+        </div>
+      </article>
+
+      <article class="rating-card reveal" style="transition-delay:.08s">
+        <h3>Google değerlendirmesi</h3>
+        <div class="rating-score">{RATING}</div>
+        <p>{RATING_COUNT} Google değerlendirmesi</p>
+        <p>
+          Google kaydında {RATING} puan ve {RATING_COUNT} değerlendirme görünür. Başka yorum veya
+          puan uydurulmaz.
+        </p>
+        <p>
+          Yol tarifi için Maps bağlantısını kullanın. Güncel konum teyidi için aramadan önce adresi
+          paylaşmanız yeterlidir.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>

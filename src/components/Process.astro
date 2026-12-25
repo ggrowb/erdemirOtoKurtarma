@@ -1,0 +1,38 @@
+---
+const steps = [
+  {
+    title: 'Arayın veya WhatsApp’tan yazın',
+    copy: '0536 256 56 44 numarasını arayın ya da konumunuzu WhatsApp’tan iletin.',
+  },
+  {
+    title: 'Konum ve araç bilgisi',
+    copy: 'Bulunduğunuz nokta, araç tipi ve sorunun ne olduğu paylaşılır.',
+  },
+  {
+    title: 'Net ücret ve yönlendirme',
+    copy: 'Mesafe ve duruma göre ücret konuşulur; onayınızdan sonra yönlendirme yapılır.',
+  },
+  {
+    title: 'Güvenli yükleme ve teslim',
+    copy: 'Araç uygun şekilde yüklenir ve belirlediğiniz noktaya teslim edilir.',
+  },
+];
+---
+<section class="section section--navy" id="nasil-calisir">
+  <div class="wrap">
+    <p class="section-kicker reveal">Süreç</p>
+    <h2 class="reveal">Dört adımda yönlendirme</h2>
+    <p class="section-lead reveal">
+      Arama veya WhatsApp yeterlidir. Ücret, ekip yola çıkmadan önce netleşir.
+    </p>
+    <div class="process-grid">
+      {steps.map((step, i) => (
+        <article class="process-step reveal" style={`transition-delay:${i * 0.06}s`}>
+          <div class="process-index">{String(i + 1).padStart(2, '0')}</div>
+          <h3>{step.title}</h3>
+          <p>{step.copy}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

@@ -11,6 +11,8 @@ const { title, description } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const favicon = assetUrl('favicon.svg', base);
 const ogImagePath = assetUrl('og-image.png', base);
+const archivo = assetUrl('fonts/archivo.woff2', base);
+const plexMono = assetUrl('fonts/plex-mono.woff2', base);
 const ogImage = Astro.site ? new URL(ogImagePath, Astro.site).href : ogImagePath;
 const canonical = Astro.site ? new URL(base, Astro.site).href : undefined;
 
@@ -55,16 +57,17 @@ const jsonLd = {
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preload" href={archivo} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={plexMono} as="font" type="font/woff2" crossorigin />
+    <style set:html={`
+@font-face{font-family:"Archivo";src:url("${archivo}") format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap;font-style:normal}
+@font-face{font-family:"IBM Plex Mono";src:url("${plexMono}") format("woff2");font-weight:400 500;font-display:swap;font-style:normal}
+`} />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body>
     <a class="skip-link" href="#icerik">İçeriğe geç</a>
+    <div class="progress-bar" data-progress aria-hidden="true"></div>
     <slot />
   </body>
 </html>

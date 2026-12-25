@@ -1,0 +1,112 @@
+---
+import {
+  ADDRESS,
+  DISTRICTS,
+  ISSUES,
+  PHONE_DISPLAY,
+  PHONE_TEL,
+  VEHICLE_TYPES,
+  waUrl,
+} from '../lib/site';
+---
+<section class="section" id="sevk">
+  <div class="wrap">
+    <p class="section-kicker reveal">Hızlı sevk</p>
+    <h2 class="reveal">İhtiyaç, araç ve konum seçici</h2>
+    <p class="section-lead reveal">
+      Durumunuzu seçin; WhatsApp mesajı anında hazırlanır. Göndermeden önce kontrol edin. Canlı GPS
+      veya tahmini varış süresi burada gösterilmez.
+    </p>
+
+    <div class="builder reveal" data-dispatch>
+      <div class="builder-panel">
+        <div class="chip-group">
+          <p class="chip-label" id="issue-label">Durum</p>
+          <div class="chips" role="group" aria-labelledby="issue-label">
+            {ISSUES.map((issue, i) => (
+              <button
+                class="chip"
+                type="button"
+                data-group="issue"
+                data-value={issue}
+                aria-pressed={i === 0 ? 'true' : 'false'}
+              >
+                {issue}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div class="chip-group">
+          <p class="chip-label" id="vehicle-label">Araç tipi</p>
+          <div class="chips" role="group" aria-labelledby="vehicle-label">
+            {VEHICLE_TYPES.map((v, i) => (
+              <button
+                class="chip"
+                type="button"
+                data-group="vehicle"
+                data-value={v}
+                aria-pressed={i === 0 ? 'true' : 'false'}
+              >
+                {v}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div class="chip-group">
+          <p class="chip-label" id="place-label">Mahalle / bölge</p>
+          <div class="chips" role="group" aria-labelledby="place-label">
+            {DISTRICTS.map((place, i) => (
+              <button
+                class="chip"
+                type="button"
+                data-group="place"
+                data-value={place}
+                aria-pressed={i === 0 ? 'true' : 'false'}
+              >
+                {place}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div class="field-row">
+          <label for="street-note">Sokak / kısa not (isteğe bağlı)</label>
+          <input
+            id="street-note"
+            type="text"
+            maxlength="120"
+            placeholder="Örn. İzmir Yolu üzeri, AVM otopark çıkışı"
+            data-street
+            autocomplete="street-address"
+          />
+        </div>
+
+        <div class="field-row">
+          <button class="btn btn-ghost" type="button" data-gps>
+            GPS konum bağlantısı ekle
+          </button>
+          <p class="gps-status" data-gps-status role="status" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <div class="preview-card glass">
+        <h3>WhatsApp mesaj önizlemesi</h3>
+        <p class="preview-text" data-preview></p>
+        <div class="preview-actions">
+          <a class="btn btn-wa" href={waUrl()} data-wa-dispatch>WhatsApp’ta aç</a>
+          <a class="btn btn-cobalt" href={PHONE_TEL}>Hemen ara</a>
+        </div>
+        <div class="copy-row">
+          <button class="copy-btn" type="button" data-copy="message">Mesajı kopyala</button>
+          <button class="copy-btn" type="button" data-copy="phone">Numarayı kopyala</button>
+          <button class="copy-btn" type="button" data-copy="address">Adresi kopyala</button>
+        </div>
+        <p class="preview-note">
+          Telefon: <span class="phone-mono">{PHONE_DISPLAY}</span> · Adres: {ADDRESS}
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

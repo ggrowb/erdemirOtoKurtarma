@@ -1,0 +1,62 @@
+---
+const points = [
+  {
+    title: 'Mesafe',
+    copy: 'Alım noktası ile teslim noktası arasındaki yol, ücreti etkiler.',
+  },
+  {
+    title: 'Araç tipi ve durumu',
+    copy: 'Binek, ticari, yürür veya yürüyemez oluşu yükleme biçimini değiştirir.',
+  },
+  {
+    title: 'Yükleme zorluğu',
+    copy: 'Kaza, sıkışma, otopark veya yol kenarı gibi koşullar ayrıca konuşulur.',
+  },
+  {
+    title: 'Teslim noktası',
+    copy: 'Servis, otopark veya şehir dışı varış, yönlendirme öncesinde netleştirilir.',
+  },
+];
+
+const safety = [
+  'Mümkünse aracı güvenli bir noktaya alın, dörtlüleri yakın.',
+  'Otoyolda iseniz bariyer tarafında bekleyin; trafikten uzak durun.',
+  'Konumunuzu WhatsApp’tan paylaşın veya net bir referans noktası söyleyin.',
+  'Ödeme biçimini ve teslim noktasını, ekip yola çıkmadan önce telefonda teyit edin.',
+];
+---
+<section class="section section--light" id="ucret">
+  <div class="wrap">
+    <div class="area-grid">
+      <article class="price-card reveal">
+        <p class="section-kicker">Ücretlendirme</p>
+        <h3>Şeffaf fiyat ilkesi</h3>
+        <p class="section-lead" style="margin-bottom:20px">
+          Bu demo sitede rakam, paket veya tahmini varış süresi yazılmaz. Net ücret, araç
+          yönlendirilmeden önce telefon veya WhatsApp üzerinden verilir.
+        </p>
+        <ul class="price-points">
+          {points.map((p) => (
+            <li>
+              <strong>{p.title}</strong>
+              <span>{p.copy}</span>
+            </li>
+          ))}
+        </ul>
+      </article>
+
+      <article class="safe-card reveal" style="transition-delay:.08s" id="guvenli-bekleme">
+        <p class="section-kicker">Gece 03:00 notu</p>
+        <h3>Yardım gelene kadar</h3>
+        <ul class="safe-list">
+          {safety.map((line, i) => (
+            <li>
+              <b aria-hidden="true">{String(i + 1).padStart(2, '0')}</b>
+              <span>{line}</span>
+            </li>
+          ))}
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>

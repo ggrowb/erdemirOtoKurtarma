@@ -1,0 +1,45 @@
+---
+import { BUSINESS_NAME, PHONE_DISPLAY } from '../lib/site';
+
+const faqs = [
+  {
+    q: '7/24 açık mısınız?',
+    a: `Evet. ${BUSINESS_NAME}, pazartesiden pazara 7/24 açıktır. Gece, hafta sonu veya resmi tatilde de ${PHONE_DISPLAY} numarasından arayabilir veya WhatsApp’tan yazabilirsiniz.`,
+  },
+  {
+    q: 'Ücret nasıl belirleniyor?',
+    a: 'Sitede sabit bir tarife yoktur. Ücret; mesafe, araç tipi ve durumu, yükleme zorluğu ile teslim noktasına göre değişir. Net ücret, araç yönlendirilmeden önce telefon veya WhatsApp üzerinden paylaşılır.',
+  },
+  {
+    q: 'Aradığımda hangi bilgileri vermeliyim?',
+    a: 'Konumunuzu (mahalle, cadde, bilinen bir nokta veya canlı konum), aracın tipini, sorunun ne olduğunu ve aracı nereye götürmek istediğinizi iletmeniz yeterlidir. Plaka veya kısa bir durum notu da yönlendirmeyi kolaylaştırır.',
+  },
+  {
+    q: 'Nilüfer ve Bursa’nın hangi bölgelerine geliyorsunuz?',
+    a: 'Üs, Nilüfer Üçevler Küçük Sanayi’dedir. Üçevler, Özlüce, Görükle, Beşevler, İhsaniye, Ataevler, Çalı, Hasanağa, FSM Bulvarı, Balat, Osmangazi, Yıldırım ve otoyol / diğer Bursa noktaları için talep oluşturabilirsiniz. Uygunluk, konumunuza göre görüşmede netleşir.',
+  },
+  {
+    q: 'Şehirlerarası araç taşıyor musunuz?',
+    a: 'Şehirlerarası çekici ve araç transferi talebi alınıyor. Çıkış ve varış noktasını, araç tipini ve aracın yürür durumda olup olmadığını yazmanız yeterlidir. Güzergâh netleşince ücret yönlendirme öncesinde konuşulur.',
+  },
+  {
+    q: 'Yardım gelene kadar ne yapmalıyım?',
+    a: 'Mümkünse aracı güvenli bir noktaya alın, dörtlüleri yakın ve trafikten uzak durun. Otoyolda iseniz bariyer tarafında bekleyin. Ödeme biçimini ve teslim noktasını, ekip yola çıkmadan önce telefonda teyit edin.',
+  },
+];
+---
+<section class="section section--navy" id="sss">
+  <div class="wrap">
+    <p class="section-kicker reveal">SSS</p>
+    <h2 class="reveal">Sık sorulanlar</h2>
+    <p class="section-lead reveal">Aramadan önce en çok ihtiyaç duyulan kısa yanıtlar.</p>
+    <div class="faq-list">
+      {faqs.map((item, i) => (
+        <details class="reveal" style={`transition-delay:${i * 0.04}s`}>
+          <summary>{item.q}</summary>
+          <p>{item.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
