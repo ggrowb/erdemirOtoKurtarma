@@ -601,12 +601,21 @@ export function initCockpitInteractions() {
   const checkButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-check]'));
   const checkCount = document.querySelector<HTMLElement>('[data-check-count]');
   const checkBar = document.querySelector<HTMLElement>('[data-check-bar]');
+  const checkProgress = document.querySelector<HTMLElement>('[data-check-progress]');
 
   function syncChecks() {
+    const total = Math.max(checkButtons.length, 1);
     const done = checkButtons.filter((btn) => btn.getAttribute('aria-pressed') === 'true').length;
+    const pct = (done / total) * 100;
     if (checkCount) checkCount.textContent = `${done} / ${checkButtons.length}`;
     if (checkBar) {
-      checkBar.style.width = `${(done / Math.max(checkButtons.length, 1)) * 100}%`;
+      checkBar.style.width = `${pct}%`;
+      checkBar.style.transform = `scaleX(1)`;
+      checkBar.setAttribute('data-progress', String(pct));
+    }
+    if (checkProgress) {
+      checkProgress.setAttribute('aria-valuenow', String(done));
+      checkProgress.style.setProperty('--check-progress', `${pct}%`);
     }
   }
 

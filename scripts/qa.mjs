@@ -141,12 +141,32 @@ try {
   report.interactions.checklist = await page.evaluate(async () => {
     const buttons = Array.from(document.querySelectorAll('[data-check]'));
     const count = () => document.querySelector('[data-check-count]')?.textContent?.trim();
+    const barWidth = () => {
+      const bar = document.querySelector('[data-check-bar]');
+      if (!bar) return null;
+      const cs = getComputedStyle(bar);
+      return { width: cs.width, inline: bar.style.width, pctAttr: bar.getAttribute('data-progress') };
+    };
     const steps = [count()];
     for (const btn of buttons) {
       btn.click();
       steps.push(count());
     }
-    return { steps, final: count() };
+    return { steps, final: count(), bar: barWidth() };
+  });
+  await new Promise((r) => setTimeout(r, 450));
+  report.interactions.checklistBarAfterWait = await page.evaluate(() => {
+    const bar = document.querySelector('[data-check-bar]');
+    const track = document.querySelector('[data-check-progress]');
+    if (!bar || !track) return null;
+    const br = bar.getBoundingClientRect();
+    const tr = track.getBoundingClientRect();
+    return {
+      fillPx: Math.round(br.width),
+      trackPx: Math.round(tr.width),
+      ratio: tr.width ? +(br.width / tr.width).toFixed(2) : 0,
+      cssVar: getComputedStyle(track).getPropertyValue('--check-progress').trim(),
+    };
   });
   await shot('desktop_checklist');
 

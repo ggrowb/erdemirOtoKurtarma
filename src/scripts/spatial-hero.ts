@@ -423,35 +423,36 @@ function mat4Multiply(a: Float32Array, b: Float32Array): Float32Array {
  */
 function computeTruckFraming(aspect: number, isDesktop: boolean) {
   if (!isDesktop) {
+    // Mobile: lift truck into upper HUD so bottom chrome never crosses tires
     return {
-      fov: 0.84,
-      camZ: -10.2,
-      offsetX: 0.015,
-      shiftY: 0.06,
-      meshY: -0.62,
-      yawBase: -2.28,
-      yawAmp: 0.1,
-      pitchBase: 0.26,
-      parallaxX: 0.14,
-      parallaxY: 0.08,
+      fov: 0.76,
+      camZ: -7.8,
+      offsetX: 0.008,
+      shiftY: -0.1,
+      meshY: 0.22,
+      yawBase: -2.22,
+      yawAmp: 0.06,
+      pitchBase: 0.18,
+      parallaxX: 0.08,
+      parallaxY: 0.04,
     };
   }
 
-  // aspect = canvas width/height. Narrow HUD (~0.7–1.0) was clipping at 1280/1440.
-  const narrow = Math.max(0, 1.35 - aspect);
-  const fov = 0.74 + narrow * 0.28;
-  const camZ = -(9.4 + narrow * 3.6);
+  // Desktop: commanding scale + vertical center; narrow HUD still padded.
+  const narrow = Math.max(0, 1.15 - aspect);
+  const fov = 0.62 + narrow * 0.16;
+  const camZ = -(5.7 + narrow * 1.9);
   return {
     fov,
     camZ,
-    offsetX: 0.01,
-    shiftY: 0.03 + narrow * 0.02,
-    meshY: -0.52,
-    yawBase: -2.28,
-    yawAmp: 0.08,
-    pitchBase: 0.24,
-    parallaxX: 0.12,
-    parallaxY: 0.07,
+    offsetX: 0.004,
+    shiftY: -0.04,
+    meshY: 0.12,
+    yawBase: -2.22,
+    yawAmp: 0.045,
+    pitchBase: 0.18,
+    parallaxX: 0.07,
+    parallaxY: 0.035,
   };
 }
 
@@ -742,11 +743,17 @@ function startCanvas2DEngine(
     const sinY = Math.sin(yaw);
     const cosX = Math.cos(pitch);
     const sinX = Math.sin(pitch);
-    const camDist = Math.abs(framing2d.camZ) * 0.96;
-    const scalePad = aspect2d < 1.05 ? 0.72 : aspect2d < 1.35 ? 0.78 : 0.84;
+    const camDist = Math.abs(framing2d.camZ) * 0.9;
+    const scalePad = isDesktop
+      ? aspect2d < 1.0
+        ? 1.12
+        : aspect2d < 1.3
+          ? 1.22
+          : 1.3
+      : 1.05;
     const scale = Math.min(width, height) * scalePad;
     const cx = width * 0.5;
-    const cy = height * (isDesktop ? 0.58 : 0.56);
+    const cy = height * (isDesktop ? 0.48 : 0.4);
 
     const project = ([x, y, z]: Vec3): [number, number, number] => {
       const rx = x * cosY - z * sinY;

@@ -1,6 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { PHONE_DISPLAY, SHORT_MARK } from '../lib/site';
+import { PHONE_DISPLAY } from '../lib/site';
 
 const title = 'OG · ERDEMİR Oto Kurtarma';
 const description = 'Open Graph kartı';
@@ -27,30 +27,84 @@ const description = 'Open Graph kartı';
     <div class="og-main">
       <div class="og-copy">
         <p class="og-kicker">ÜÇEVLER · NİLÜFER / BURSA</p>
-        <h1>Yolda mı kaldınız? <em>Yoldayız.</em></h1>
+        <h1>
+          Yolda mı kaldınız?
+          <em>Yoldayız.</em>
+        </h1>
         <p class="og-lead">Üçevler’den Nilüfer ve Bursa yollarına 7/24 oto kurtarma.</p>
         <div class="og-cta">{PHONE_DISPLAY}</div>
       </div>
 
-      <aside class="og-plate" aria-hidden="true">
-        <svg viewBox="0 0 360 280" width="100%" height="100%">
-          <rect width="360" height="280" fill="#0a1426"></rect>
-          <g fill="none" stroke="rgba(96,165,250,0.18)" stroke-width="1">
-            <path d="M0 40 H360 M0 80 H360 M0 120 H360 M40 0 V280 M80 0 V280 M120 0 V280"></path>
+      <aside class="og-hud" aria-hidden="true">
+        <div class="og-hud-corner og-tl"></div>
+        <div class="og-hud-corner og-tr"></div>
+        <div class="og-hud-corner og-bl"></div>
+        <div class="og-hud-corner og-br"></div>
+        <div class="og-hud-top">
+          <span class="og-hud-tag"><span class="status-dot"></span>KAYAR KASA MODELİ</span>
+          <span class="og-hud-coord">NİLÜFER · 16270</span>
+        </div>
+        <svg class="og-truck" viewBox="0 0 520 360" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <radialGradient id="og-glow" cx="58%" cy="52%" r="48%">
+              <stop offset="0%" stop-color="#0052FF" stop-opacity="0.48" />
+              <stop offset="55%" stop-color="#0F2038" stop-opacity="0.22" />
+              <stop offset="100%" stop-color="#040812" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="og-horizon" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#0052FF" stop-opacity="0" />
+              <stop offset="55%" stop-color="#3B82FF" stop-opacity="0.55" />
+              <stop offset="80%" stop-color="#C2FF2E" stop-opacity="0.28" />
+              <stop offset="100%" stop-color="#0052FF" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <rect width="520" height="360" fill="#040812" />
+          <rect width="520" height="360" fill="url(#og-glow)" />
+          <line x1="0" y1="150" x2="520" y2="150" stroke="url(#og-horizon)" stroke-width="1.2" />
+          <!-- perspective grid -->
+          <g stroke="#3B82FF" stroke-opacity="0.2" stroke-width="1" fill="none">
+            <line x1="320" y1="150" x2="20" y2="360" />
+            <line x1="320" y1="150" x2="120" y2="360" />
+            <line x1="320" y1="150" x2="220" y2="360" />
+            <line x1="320" y1="150" x2="320" y2="360" />
+            <line x1="320" y1="150" x2="420" y2="360" />
+            <line x1="320" y1="150" x2="520" y2="280" />
+            <line x1="0" y1="200" x2="520" y2="200" />
+            <line x1="0" y1="250" x2="520" y2="250" />
+            <line x1="0" y1="305" x2="520" y2="305" />
           </g>
-          <path d="M42 198 L198 148 L304 186 L148 248 Z" fill="#0052ff"></path>
-          <path d="M42 198 L148 248 L148 262 L42 212 Z" fill="#0f2038"></path>
-          <path d="M304 186 L148 248 L148 262 L304 200 Z" fill="#0039a6"></path>
-          <path d="M28 164 L64 146 L96 164 L96 204 L62 226 L28 204 Z" fill="#040812"></path>
-          <path d="M42 168 L64 154 L86 168 L64 182 Z" fill="#60a5fa" opacity="0.45"></path>
-          <circle cx="78" cy="138" r="10" fill="#c2ff2e" opacity="0.25"></circle>
-          <circle cx="78" cy="138" r="4" fill="#c2ff2e"></circle>
-          <ellipse cx="58" cy="222" rx="12" ry="7" fill="#040812"></ellipse>
-          <ellipse cx="132" cy="252" rx="12" ry="7" fill="#040812"></ellipse>
-          <ellipse cx="248" cy="214" rx="11" ry="6" fill="#040812"></ellipse>
-          <text x="18" y="26" font-family="IBM Plex Mono, monospace" font-size="10" fill="#8ea6cb" letter-spacing="1.5">LEVHA 01 · KAYAR KASA</text>
-          <text x="18" y="264" font-family="IBM Plex Mono, monospace" font-size="9" fill="#8ea6cb" letter-spacing="1">{SHORT_MARK}</text>
+          <!-- larger centered wireframe kayar kasa -->
+          <g fill="none" stroke-linejoin="round" stroke-linecap="round" transform="translate(260 205) scale(1.32) translate(-260 -248)">
+            <path d="M48 248 L210 204 L382 232 L216 286 Z" stroke="#3B82FF" stroke-width="2.1" fill="rgba(8,22,46,0.55)" />
+            <path d="M48 248 L216 286 L216 304 L48 266 Z" stroke="#2563EB" stroke-width="1.5" fill="rgba(4,12,28,0.7)" />
+            <path d="M382 232 L216 286 L216 304 L382 250 Z" stroke="#1D4ED8" stroke-width="1.5" fill="rgba(6,18,40,0.65)" />
+            <path d="M28 272 L48 248 L48 266 L28 288 Z" stroke="#60A5FA" stroke-width="1.8" fill="rgba(10,30,66,0.5)" />
+            <path d="M28 272 L28 288 L216 304 L216 286 Z" stroke="#3B82FF" stroke-width="1.3" opacity="0.7" />
+            <path d="M98 238 L230 278" stroke="#60A5FA" stroke-width="1" opacity="0.55" />
+            <path d="M148 226 L270 264" stroke="#60A5FA" stroke-width="1" opacity="0.45" />
+            <path d="M198 216 L310 252" stroke="#60A5FA" stroke-width="1" opacity="0.4" />
+            <path d="M320 220 L382 232 L382 168 L320 156 Z" stroke="#60A5FA" stroke-width="2" fill="rgba(15,40,88,0.45)" />
+            <path d="M320 156 L382 168 L382 180 L320 168 Z" stroke="#93C5FD" stroke-width="1.4" />
+            <path d="M382 232 L478 250 L488 204 L446 168 L396 162 L382 180 Z" stroke="#93C5FD" stroke-width="2.1" fill="rgba(12,36,78,0.58)" />
+            <path d="M396 162 L446 168 L464 190 L412 184 Z" stroke="#BFDBFE" stroke-width="1.5" fill="rgba(59,130,255,0.18)" />
+            <path d="M478 250 L488 204 L488 222 L478 268 Z" stroke="#60A5FA" stroke-width="1.5" />
+            <path d="M478 250 L512 258 L518 228 L488 204" stroke="#BFDBFE" stroke-width="2" />
+            <path d="M500 248 L514 252" stroke="#C2FF2E" stroke-width="2.6" opacity="0.95" />
+            <path d="M120 228 L250 196 L302 210 L276 238 L148 264 Z" stroke="#BAE6FD" stroke-width="1.5" fill="rgba(16,48,108,0.28)" />
+            <path d="M168 216 L222 202 L250 208 L212 226 Z" stroke="#E0F2FE" stroke-width="1.2" opacity="0.75" />
+            <ellipse cx="110" cy="286" rx="18" ry="10" stroke="#60A5FA" stroke-width="1.8" fill="#040812" />
+            <ellipse cx="210" cy="302" rx="18" ry="10" stroke="#60A5FA" stroke-width="1.8" fill="#040812" />
+            <ellipse cx="340" cy="272" rx="17" ry="9" stroke="#60A5FA" stroke-width="1.8" fill="#040812" />
+            <ellipse cx="440" cy="280" rx="17" ry="9" stroke="#93C5FD" stroke-width="1.8" fill="#040812" />
+            <rect x="412" y="142" width="34" height="12" rx="3" fill="#C2FF2E" fill-opacity="0.95" />
+            <circle cx="429" cy="136" r="8" fill="#C2FF2E" fill-opacity="0.3" />
+            <path d="M348 176 L248 214" stroke="#C2FF2E" stroke-width="1.4" stroke-dasharray="4 3" opacity="0.9" />
+          </g>
         </svg>
+        <div class="og-hud-bottom">
+          <span>ANA ARTERLER · D200 · O-5</span>
+          <span class="og-hud-lime">7/24 DOĞRUDAN</span>
+        </div>
       </aside>
     </div>
 
@@ -78,12 +132,12 @@ const description = 'Open Graph kartı';
     box-sizing: border-box;
     width: 1200px;
     height: 630px;
-    padding: 36px 44px 28px;
+    padding: 32px 40px 24px;
     display: flex;
     flex-direction: column;
-    gap: 22px;
+    gap: 18px;
     background:
-      radial-gradient(60% 50% at 88% 30%, rgba(0, 82, 255, 0.22), transparent 70%),
+      radial-gradient(55% 48% at 86% 42%, rgba(0, 82, 255, 0.28), transparent 68%),
       linear-gradient(180deg, #0a1426 0%, #040812 100%);
     color: #f5f8ff;
     font-family: Inter, 'Segoe UI', sans-serif;
@@ -94,8 +148,8 @@ const description = 'Open Graph kartı';
     position: absolute;
     inset: 0;
     background-image:
-      linear-gradient(rgba(96, 165, 250, 0.06) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(96, 165, 250, 0.06) 1px, transparent 1px);
+      linear-gradient(rgba(96, 165, 250, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(96, 165, 250, 0.05) 1px, transparent 1px);
     background-size: 40px 40px;
     pointer-events: none;
   }
@@ -112,7 +166,7 @@ const description = 'Open Graph kartı';
     justify-content: space-between;
     align-items: center;
     border-bottom: 1px solid rgba(96, 165, 250, 0.22);
-    padding-bottom: 16px;
+    padding-bottom: 14px;
     flex: 0 0 auto;
   }
 
@@ -156,10 +210,16 @@ const description = 'Open Graph kartı';
   .og-main {
     flex: 1;
     display: grid;
-    grid-template-columns: 1.15fr 0.85fr;
+    grid-template-columns: 1.05fr 1fr;
     gap: 28px;
-    align-items: center;
+    align-items: stretch;
     min-height: 0;
+  }
+
+  .og-copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
   }
 
   .og-kicker {
@@ -173,19 +233,22 @@ const description = 'Open Graph kartı';
   .og-copy h1 {
     margin: 0 0 14px;
     font-family: 'Space Grotesk', sans-serif;
-    font-size: 54px;
+    font-size: 52px;
     font-weight: 700;
     line-height: 1.02;
     letter-spacing: -0.045em;
-    max-width: 12ch;
+    max-width: 11ch;
   }
 
   .og-copy h1 em {
+    display: block;
+    margin-top: 0.06em;
     font-family: 'Instrument Serif', Georgia, serif;
     font-style: italic;
     font-weight: 400;
     color: #c2ff2e;
     letter-spacing: 0.02em;
+    font-synthesis: none;
   }
 
   .og-lead {
@@ -199,6 +262,7 @@ const description = 'Open Graph kartı';
   .og-cta {
     display: inline-flex;
     align-items: center;
+    align-self: flex-start;
     min-height: 48px;
     padding: 0 22px;
     border-radius: 14px;
@@ -211,13 +275,86 @@ const description = 'Open Graph kartı';
     white-space: nowrap;
   }
 
-  .og-plate {
-    height: 100%;
-    max-height: 320px;
+  .og-hud {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
     border-radius: 20px;
     overflow: hidden;
+    border: 1px solid rgba(96, 165, 250, 0.3);
+    background: linear-gradient(180deg, rgba(7, 14, 28, 0.92), rgba(4, 8, 18, 0.98));
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(191, 219, 254, 0.08);
+  }
+
+  .og-hud-corner {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    z-index: 3;
+  }
+
+  .og-tl { top: 10px; left: 10px; border-top: 1.5px solid rgba(194, 255, 46, 0.55); border-left: 1.5px solid rgba(194, 255, 46, 0.55); }
+  .og-tr { top: 10px; right: 10px; border-top: 1.5px solid rgba(194, 255, 46, 0.55); border-right: 1.5px solid rgba(194, 255, 46, 0.55); }
+  .og-bl { bottom: 10px; left: 10px; border-bottom: 1.5px solid rgba(96, 165, 250, 0.55); border-left: 1.5px solid rgba(96, 165, 250, 0.55); }
+  .og-br { bottom: 10px; right: 10px; border-bottom: 1.5px solid rgba(96, 165, 250, 0.55); border-right: 1.5px solid rgba(96, 165, 250, 0.55); }
+
+  .og-hud-top {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 14px 0;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+  }
+
+  .og-hud-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 11px;
+    border-radius: 999px;
+    background: rgba(4, 8, 18, 0.88);
     border: 1px solid rgba(96, 165, 250, 0.28);
-    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+    white-space: nowrap;
+  }
+
+  .og-hud-coord {
+    padding: 6px 11px;
+    border-radius: 999px;
+    color: #8ea6cb;
+    background: rgba(4, 8, 18, 0.88);
+    border: 1px solid rgba(96, 165, 250, 0.2);
+    white-space: nowrap;
+  }
+
+  .og-truck {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    display: block;
+  }
+
+  .og-hud-bottom {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 16px 14px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: #8ea6cb;
+    background: linear-gradient(180deg, transparent, rgba(4, 8, 18, 0.88));
+    border-top: 1px solid rgba(96, 165, 250, 0.14);
+  }
+
+  .og-hud-lime {
+    color: #c2ff2e;
   }
 
   .og-foot {
@@ -229,6 +366,6 @@ const description = 'Open Graph kartı';
     letter-spacing: 0.08em;
     color: #8ea6cb;
     border-top: 1px solid rgba(96, 165, 250, 0.18);
-    padding-top: 14px;
+    padding-top: 12px;
   }
 </style>

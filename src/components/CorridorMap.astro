@@ -164,8 +164,9 @@ function labelWidth(text: string): number {
                   x={l.x + 12}
                   y={l.y + 2}
                   font-family="IBM Plex Mono, monospace"
-                  font-size="12"
-                  fill="#bfdbfe"
+                  font-size={id === 'o5' ? 13 : 12}
+                  font-weight={id === 'o5' ? '600' : '400'}
+                  fill={id === 'o5' ? '#e2f1ff' : '#bfdbfe'}
                   filter="url(#label-halo)"
                 >
                   {l.text}

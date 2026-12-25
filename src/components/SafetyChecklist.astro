@@ -23,7 +23,11 @@ const checks = [
 <section class="section" id="ilk-60" aria-labelledby="ilk-60-title">
   <div class="wrap">
     <div class="section-header">
-      <p class="section-kicker">Güvenlik · 02</p>
+      <p class="section-kicker">
+        <span class="kicker-num">BÖLÜM 02</span>
+        <span class="kicker-sep">//</span>
+        <span>YOL KENARI GÜVENLİĞİ</span>
+      </p>
       <h2 id="ilk-60-title">
         Arızada ilk <em class="serif-em">60 saniye</em>
       </h2>
@@ -54,8 +58,15 @@ const checks = [
           <span>Tamamlanan</span>
           <span class="phone-mono" data-check-count>0 / 4</span>
         </div>
-        <div class="progress-bar" aria-hidden="true">
-          <span data-check-bar></span>
+        <div
+          class="progress-bar"
+          role="progressbar"
+          aria-valuemin="0"
+          aria-valuemax="4"
+          aria-valuenow="0"
+          data-check-progress
+        >
+          <div class="progress-bar-fill" data-check-bar></div>
         </div>
         <p class="check-side-note">
           Dört adım tamamlanınca veya acilse doğrudan arayın. Konum ve durum sevk asistanında hazırlanır.

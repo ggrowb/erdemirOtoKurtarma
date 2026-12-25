@@ -892,12 +892,14 @@ em.serif-em {
   margin-bottom: 4px;
 }
 
-.hero-spec dd {
+.hero-spec dd,
+.hero-spec-val {
   margin: 0;
   font-family: var(--font-display);
   font-size: 0.96rem;
   font-weight: 600;
   color: var(--ink);
+  white-space: nowrap;
 }
 
 /* Right HUD column hosts the live WebGL/Canvas 3D mesh — never overlaps copy */
@@ -911,7 +913,7 @@ em.serif-em {
 .hud-frame {
   position: relative;
   width: 100%;
-  min-height: 580px;
+  min-height: 460px;
   border-radius: var(--radius-lg);
   border: 1px solid rgba(96, 165, 250, 0.22);
   background: linear-gradient(180deg, rgba(7, 14, 28, 0.88) 0%, rgba(4, 8, 18, 0.96) 100%);
@@ -942,6 +944,13 @@ em.serif-em {
   position: absolute;
   inset: 0;
   z-index: 0;
+}
+
+@media (max-width: 767px) {
+  .hud-viewport {
+    /* Keep wireframe clear of bottom chrome labels on mobile */
+    inset: 0 0 78px 0;
+  }
 }
 
 .hero-canvas {
@@ -1670,19 +1679,25 @@ em.serif-em {
 }
 
 .progress-bar {
-  height: 8px;
+  --check-progress: 0%;
+  height: 10px;
   border-radius: 999px;
-  background: rgba(96, 165, 250, 0.14);
+  background: rgba(96, 165, 250, 0.16);
   overflow: hidden;
+  position: relative;
 }
 
-.progress-bar span {
+.progress-bar-fill,
+.progress-bar [data-check-bar] {
   display: block;
   height: 100%;
-  width: 0%;
+  width: var(--check-progress, 0%);
+  min-width: 0;
   border-radius: inherit;
-  background: linear-gradient(90deg, var(--cobalt), var(--lime));
+  background: linear-gradient(90deg, #3b82ff 0%, #c2ff2e 55%, #d4ff66 100%);
+  box-shadow: 0 0 14px rgba(194, 255, 46, 0.55);
   transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: left center;
 }
 
 .check-side-note {
@@ -2571,7 +2586,7 @@ em.serif-em {
   }
 
   .hud-frame {
-    min-height: 520px;
+    min-height: 430px;
   }
 
   .hud-tag-full {
@@ -2616,7 +2631,7 @@ em.serif-em {
   }
 
   .hud-frame {
-    min-height: 280px;
+    min-height: 260px;
   }
 
   .hud-tag-full {
@@ -2786,7 +2801,7 @@ em.serif-em {
   }
 
   .hud-frame {
-    min-height: 240px;
+    min-height: 250px;
   }
 
   .hud-top {
@@ -2809,13 +2824,17 @@ em.serif-em {
   }
 
   .hud-bottom {
-    padding: 12px;
-  }
-
-  .hud-bottom {
+    padding: 18px 12px 12px;
     flex-direction: column;
     align-items: flex-start;
-    gap: 8px;
+    gap: 6px;
+    background: linear-gradient(180deg, rgba(4, 8, 18, 0) 0%, rgba(4, 8, 18, 0.96) 38%, #040812 100%);
+  }
+
+  .hud-metric-label,
+  .hud-metric-val {
+    position: relative;
+    z-index: 2;
   }
 
   .hud-metric-val {
@@ -2938,7 +2957,8 @@ em.serif-em {
   .bento-card,
   .chapter-step-card,
   .stage-progress-fill,
-  .progress-bar span {
+  .progress-bar-fill,
+  .progress-bar [data-check-bar] {
     transition: none;
   }
 
