@@ -1,0 +1,163 @@
+---
+import map from '../data/corridor-map.json';
+import { DISTRICTS } from '../lib/site';
+
+const contours = map.contours as Record<string, string>;
+const roads = map.roads as Record<string, string>;
+const pins = map.pins as Record<
+  string,
+  { label: string; x: number; y: number; group: string }
+>;
+const arcs = map.arcs as Record<string, string>;
+const labels = map.labels as Record<string, { text: string; x: number; y: number }>;
+
+const pinOrder = [
+  'ucevler',
+  'ozluce',
+  'besevler',
+  'gorukle',
+  'ihsaniye',
+  'ataevler',
+  'cali',
+  'hasanaga',
+  'fsm',
+  'balat',
+  'osmangazi',
+  'yildirim',
+];
+
+const roadLayers: Array<{ key: string; color: string; width: number }> = [
+  { key: 'nilufer_cayi', color: '#163a66', width: 1.5 },
+  { key: 'fsm', color: '#3a5678', width: 1.4 },
+  { key: 'orhaneli', color: '#3a5678', width: 1.4 },
+  { key: 'cali', color: '#4a6a8e', width: 1.6 },
+  { key: 'uludag', color: '#4a6a8e', width: 1.5 },
+  { key: 'yalova', color: '#5a7aa0', width: 1.8 },
+  { key: 'mudanya', color: '#6a8ab0', width: 2 },
+  { key: 'o22', color: '#8aa6c8', width: 2.8 },
+  { key: 'o5', color: '#a8c0dc', width: 3.2 },
+  { key: 'd200', color: '#2575FF', width: 4.2 },
+];
+
+const contourStyles: Array<{ key: string; color: string; width: number }> = [
+  { key: 'plain', color: '#13263d', width: 0.65 },
+  { key: 'foothill', color: '#1a3554', width: 0.75 },
+  { key: 'mountain', color: '#23486f', width: 0.9 },
+  { key: 'peak', color: '#2f5f8f', width: 1.15 },
+];
+---
+<section class="section section--navy" id="bolgeler">
+  <div class="wrap">
+    <p class="section-kicker reveal">Hizmet bölgesi</p>
+    <h2 class="reveal">Nilüfer / Bursa koridor şeması</h2>
+    <p class="section-lead reveal">
+      Üçevler Küçük Sanayi üssünden İzmir Yolu (D200), çevre yolu (O-5), Mudanya ve Uludağ
+      eksenlerine uzanan şematik güzergâh. Mahalle seçince sevk formuna yazılır. Bu canlı GPS veya
+      varış süresi değildir.
+    </p>
+
+    <div class="map-shell reveal" data-corridor-map>
+      <div class="map-toolbar">
+        <p class="map-note">{map.note}</p>
+        <span class="cmd-chip cmd-chip--live">
+          <span class="status-dot" aria-hidden="true"></span>
+          Şema · güzergâh
+        </span>
+      </div>
+
+      <svg
+        class="corridor-svg"
+        viewBox={map.viewBox}
+        role="img"
+        aria-labelledby="map-title map-desc"
+      >
+        <title id="map-title">Nilüfer ve Bursa hizmet bölgesi şeması</title>
+        <desc id="map-desc">
+          Üçevler üssü merkezli, D200 İzmir Yolu, O-5 çevre yolu ve Nilüfer mahallelerini gösteren
+          topoğrafik şematik harita.
+        </desc>
+        <rect width={map.W} height={map.H} fill="#050B14"></rect>
+
+        <!-- subtle grid -->
+        <g stroke="#10233d" stroke-width="0.6" opacity="0.55">
+          {Array.from({ length: 24 }).map((_, i) => (
+            <line x1={i * 60} y1="0" x2={i * 60} y2={map.H}></line>
+          ))}
+          {Array.from({ length: 16 }).map((_, i) => (
+            <line x1="0" y1={i * 60} x2={map.W} y2={i * 60}></line>
+          ))}
+        </g>
+
+        <g fill="none">
+          {contourStyles.map((c) =>
+            contours[c.key] ? (
+              <path d={contours[c.key]} stroke={c.color} stroke-width={c.width}></path>
+            ) : null,
+          )}
+        </g>
+
+        <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+          {roadLayers.map((r) =>
+            roads[r.key] ? (
+              <path d={roads[r.key]} stroke={r.color} stroke-width={r.width}></path>
+            ) : null,
+          )}
+        </g>
+
+        <g data-arcs>
+          {Object.entries(arcs).map(([id, d]) => (
+            <path class="arc-path" data-arc={id} d={d}></path>
+          ))}
+        </g>
+
+        <g font-family="IBM Plex Mono, monospace" font-size="12" fill="#7f9ab8">
+          {Object.values(labels).map((l) => (
+            <text x={l.x} y={l.y}>{l.text}</text>
+          ))}
+        </g>
+
+        <g data-pins>
+          {pinOrder.map((id) => {
+            const p = pins[id];
+            if (!p) return null;
+            const hub = id === 'ucevler';
+            return (
+              <g
+                class="pin"
+                data-pin={id}
+                data-district={p.label}
+                transform={`translate(${p.x} ${p.y})`}
+                tabindex="0"
+                role="button"
+                aria-label={`${p.label} bölgesini seç`}
+              >
+                {hub && (
+                  <circle r="16" fill="none" stroke="#B7F026" stroke-opacity="0.35"></circle>
+                )}
+                <circle
+                  class="pin-core"
+                  r={hub ? 7 : 4.5}
+                  fill={hub ? '#B7F026' : '#F4F7FA'}
+                ></circle>
+                <text class="pin-label" x="10" y="4">{p.label}</text>
+              </g>
+            );
+          })}
+        </g>
+      </svg>
+
+      <div class="map-chips" role="group" aria-label="Mahalle seçici">
+        {DISTRICTS.map((d, i) => (
+          <button
+            class="chip"
+            type="button"
+            data-map-chip={d}
+            aria-pressed={i === 0 ? 'true' : 'false'}
+          >
+            {d}
+          </button>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

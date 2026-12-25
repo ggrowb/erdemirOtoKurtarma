@@ -1,0 +1,42 @@
+---
+import BrandMark from './BrandMark.astro';
+import {
+  ADDRESS,
+  BUSINESS_NAME,
+  PHONE_DISPLAY,
+  PHONE_TEL,
+  MAPS_URL,
+  waUrl,
+} from '../lib/site';
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <BrandMark inverted />
+        <p class="footer-muted">{BUSINESS_NAME}</p>
+        <p class="footer-muted">{ADDRESS}</p>
+      </div>
+      <nav class="footer-nav" aria-label="Alt menü">
+        <strong>Sayfa</strong>
+        <a href="#sevk">Hızlı sevk</a>
+        <a href="#hizmetler">Hizmetler</a>
+        <a href="#nasil-calisir">Nasıl çalışır</a>
+        <a href="#bolgeler">Bölgeler</a>
+        <a href="#sss">SSS</a>
+      </nav>
+      <div class="footer-contact">
+        <strong>7/24 hat</strong>
+        <a class="phone-mono" href={PHONE_TEL}>{PHONE_DISPLAY}</a>
+        <a href={waUrl()} data-wa-footer>WhatsApp</a>
+        <a href={MAPS_URL} target="_blank" rel="noopener noreferrer">Yol tarifi</a>
+      </div>
+    </div>
+    <div class="demo-pill">GrowB Dijital tarafından hazırlanmış demo önizlemedir.</div>
+  </div>
+</footer>
+
+<div class="mobile-dock" role="region" aria-label="Hızlı iletişim">
+  <a class="btn btn-cobalt" href={PHONE_TEL}>Ara</a>
+  <a class="btn btn-wa" href={waUrl()} data-wa-dock>WhatsApp</a>
+</div>

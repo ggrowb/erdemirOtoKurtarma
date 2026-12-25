@@ -1,0 +1,72 @@
+---
+const services = [
+  {
+    title: 'Oto kurtarma & çekici',
+    copy: 'Arızalanan veya hareket edemeyen aracınız için çekici yönlendirmesi. Konum ve araç bilgisi alındıktan sonra uygun kurtarma planı netleştirilir.',
+    icon: 'tow',
+  },
+  {
+    title: 'Kazalı araç kurtarma',
+    copy: 'Kaza sonrası yerinden alınamayan araçlar için kurtarma talebi. Durumu telefonda veya WhatsApp’ta anlatmanız, doğru ekipmanın seçilmesine yardımcı olur.',
+    icon: 'crash',
+  },
+  {
+    title: 'Kayar kasa araç taşıma',
+    copy: 'Aracın kayar kasa ile taşınması gereken durumlar için talep oluşturabilirsiniz. Yükleme şekli, araç tipi ve yol koşullarına göre konuşulur.',
+    icon: 'flatbed',
+  },
+  {
+    title: 'Akü takviye & lastik yardımı',
+    copy: 'Akü bitmesi veya lastik sorunu nedeniyle yolda kaldıysanız konumunuzu iletin. Yapılabilecek işlem, araç ve yerinde görülen duruma göre belirlenir.',
+    icon: 'battery',
+  },
+  {
+    title: 'Yakıt ikmali & yol yardım',
+    copy: 'Yakıtın bitmesi gibi yol yardım ihtiyaçlarında arayın veya yazın. Talebin karşılanıp karşılanamayacağı, konum ve koşullar öğrenildikten sonra netleşir.',
+    icon: 'fuel',
+  },
+  {
+    title: 'Şehirlerarası araç transferi',
+    copy: 'Bursa dışına araç taşıma taleplerinde güzergâh, araç tipi ve teslim noktası paylaşılır. Ücret, bu bilgilere göre yönlendirme öncesinde konuşulur.',
+    icon: 'route',
+  },
+];
+---
+<section class="section section--light" id="hizmetler">
+  <div class="wrap">
+    <p class="section-kicker reveal">Hizmetler</p>
+    <h2 class="reveal">Yolda kalan araç için net talep başlıkları</h2>
+    <p class="section-lead reveal">
+      Aşağıdaki başlıklar, aradığınızda durumu hızlı anlatmanız içindir. Her işin kapsamı, araç ve
+      konum görüldükten sonra konuşulur.
+    </p>
+    <div class="service-grid">
+      {services.map((service, i) => (
+        <article class="service-card reveal" style={`transition-delay:${i * 0.05}s`}>
+          <div class="service-icon" aria-hidden="true">
+            {service.icon === 'tow' && (
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 16h11l3-6h4v6h1"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/><path d="M14 10V7h3"/></svg>
+            )}
+            {service.icon === 'crash' && (
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 7v6c0 5 3.4 7.7 8 9 4.6-1.3 8-4 8-9V7l-8-4z"/><path d="M12 8v5"/><circle cx="12" cy="16" r=".8" fill="currentColor"/></svg>
+            )}
+            {service.icon === 'flatbed' && (
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 15h18"/><path d="M5 15 8 9h6l3 6"/><circle cx="8" cy="17.5" r="1.6"/><circle cx="16" cy="17.5" r="1.6"/></svg>
+            )}
+            {service.icon === 'battery' && (
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="8" width="16" height="10" rx="2"/><path d="M19 11h2v4h-2M8 13h4M10 11v4"/></svg>
+            )}
+            {service.icon === 'fuel' && (
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 20V6a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v14"/><path d="M5 20h12"/><path d="M15 9h2.5A1.5 1.5 0 0 1 19 10.5V16a2 2 0 0 0 2 2"/></svg>
+            )}
+            {service.icon === 'route' && (
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="7" r="2.2"/><circle cx="18" cy="17" r="2.2"/><path d="M8 8.5c4 0 4 7 8 7"/></svg>
+            )}
+          </div>
+          <h3>{service.title}</h3>
+          <p>{service.copy}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

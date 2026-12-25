@@ -8,15 +8,15 @@ import { PHONE_DISPLAY, PHONE_TEL } from '../lib/site';
       <BrandMark />
     </a>
     <nav class="nav-desktop" aria-label="Sayfa içi menü">
+      <a href="#sevk">Sevk</a>
       <a href="#hizmetler">Hizmetler</a>
-      <a href="#nasil-calisir">Nasıl Çalışır</a>
       <a href="#bolgeler">Bölgeler</a>
       <a href="#sss">SSS</a>
     </nav>
     <div class="header-actions">
       <span class="status-pill"><span class="status-dot" aria-hidden="true"></span>7/24</span>
       <a class="btn btn-cobalt header-call" href={PHONE_TEL}>
-        <span class="phone-mono">{PHONE_DISPLAY}</span>
+        <span class="phone-mono phone-full">{PHONE_DISPLAY}</span>
       </a>
       <button
         class="menu-toggle"
@@ -33,27 +33,11 @@ import { PHONE_DISPLAY, PHONE_TEL } from '../lib/site';
 </header>
 <div class="drawer" id="mobil-menu" data-drawer hidden>
   <nav class="drawer-panel" aria-label="Mobil menü">
+    <a href="#sevk">Hızlı sevk</a>
     <a href="#hizmetler">Hizmetler</a>
-    <a href="#nasil-calisir">Nasıl Çalışır</a>
+    <a href="#nasil-calisir">Nasıl çalışır</a>
     <a href="#bolgeler">Bölgeler</a>
     <a href="#sss">SSS</a>
-    <a href="#sevk">Hızlı sevk</a>
-    <a class="btn btn-cobalt" href={PHONE_TEL}>Hemen Ara · {PHONE_DISPLAY}</a>
+    <a class="btn btn-cobalt" href={PHONE_TEL}>Hemen ara · {PHONE_DISPLAY}</a>
   </nav>
 </div>
-<style>
-  .visually-hidden {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
-  }
-  .site-header .brand {
-    display: inline-flex;
-  }
-</style>
