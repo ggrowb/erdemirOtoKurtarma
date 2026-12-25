@@ -46,9 +46,9 @@ const description = 'Open Graph kartı';
         </div>
         <svg class="og-truck" viewBox="0 0 520 360" preserveAspectRatio="xMidYMid meet">
           <defs>
-            <radialGradient id="og-glow" cx="58%" cy="52%" r="48%">
-              <stop offset="0%" stop-color="#0052FF" stop-opacity="0.48" />
-              <stop offset="55%" stop-color="#0F2038" stop-opacity="0.22" />
+            <radialGradient id="og-glow" cx="58%" cy="54%" r="46%">
+              <stop offset="0%" stop-color="#0052FF" stop-opacity="0.45" />
+              <stop offset="55%" stop-color="#0F2038" stop-opacity="0.2" />
               <stop offset="100%" stop-color="#040812" stop-opacity="0" />
             </radialGradient>
             <linearGradient id="og-horizon" x1="0" y1="0" x2="1" y2="0">
@@ -60,45 +60,45 @@ const description = 'Open Graph kartı';
           </defs>
           <rect width="520" height="360" fill="#040812" />
           <rect width="520" height="360" fill="url(#og-glow)" />
-          <line x1="0" y1="150" x2="520" y2="150" stroke="url(#og-horizon)" stroke-width="1.2" />
-          <!-- perspective grid -->
-          <g stroke="#3B82FF" stroke-opacity="0.2" stroke-width="1" fill="none">
-            <line x1="320" y1="150" x2="20" y2="360" />
-            <line x1="320" y1="150" x2="120" y2="360" />
-            <line x1="320" y1="150" x2="220" y2="360" />
-            <line x1="320" y1="150" x2="320" y2="360" />
-            <line x1="320" y1="150" x2="420" y2="360" />
-            <line x1="320" y1="150" x2="520" y2="280" />
+          <line x1="0" y1="148" x2="520" y2="148" stroke="url(#og-horizon)" stroke-width="1.2" />
+          <g stroke="#3B82FF" stroke-opacity="0.18" stroke-width="1" fill="none">
+            <line x1="310" y1="148" x2="40" y2="350" />
+            <line x1="310" y1="148" x2="140" y2="350" />
+            <line x1="310" y1="148" x2="240" y2="350" />
+            <line x1="310" y1="148" x2="310" y2="350" />
+            <line x1="310" y1="148" x2="400" y2="350" />
+            <line x1="310" y1="148" x2="500" y2="290" />
             <line x1="0" y1="200" x2="520" y2="200" />
-            <line x1="0" y1="250" x2="520" y2="250" />
-            <line x1="0" y1="305" x2="520" y2="305" />
+            <line x1="0" y1="248" x2="520" y2="248" />
+            <line x1="0" y1="300" x2="520" y2="300" />
           </g>
-          <!-- larger centered wireframe kayar kasa -->
-          <g fill="none" stroke-linejoin="round" stroke-linecap="round" transform="translate(260 205) scale(1.32) translate(-260 -248)">
-            <path d="M48 248 L210 204 L382 232 L216 286 Z" stroke="#3B82FF" stroke-width="2.1" fill="rgba(8,22,46,0.55)" />
-            <path d="M48 248 L216 286 L216 304 L48 266 Z" stroke="#2563EB" stroke-width="1.5" fill="rgba(4,12,28,0.7)" />
-            <path d="M382 232 L216 286 L216 304 L382 250 Z" stroke="#1D4ED8" stroke-width="1.5" fill="rgba(6,18,40,0.65)" />
-            <path d="M28 272 L48 248 L48 266 L28 288 Z" stroke="#60A5FA" stroke-width="1.8" fill="rgba(10,30,66,0.5)" />
-            <path d="M28 272 L28 288 L216 304 L216 286 Z" stroke="#3B82FF" stroke-width="1.3" opacity="0.7" />
-            <path d="M98 238 L230 278" stroke="#60A5FA" stroke-width="1" opacity="0.55" />
-            <path d="M148 226 L270 264" stroke="#60A5FA" stroke-width="1" opacity="0.45" />
-            <path d="M198 216 L310 252" stroke="#60A5FA" stroke-width="1" opacity="0.4" />
-            <path d="M320 220 L382 232 L382 168 L320 156 Z" stroke="#60A5FA" stroke-width="2" fill="rgba(15,40,88,0.45)" />
-            <path d="M320 156 L382 168 L382 180 L320 168 Z" stroke="#93C5FD" stroke-width="1.4" />
-            <path d="M382 232 L478 250 L488 204 L446 168 L396 162 L382 180 Z" stroke="#93C5FD" stroke-width="2.1" fill="rgba(12,36,78,0.58)" />
-            <path d="M396 162 L446 168 L464 190 L412 184 Z" stroke="#BFDBFE" stroke-width="1.5" fill="rgba(59,130,255,0.18)" />
-            <path d="M478 250 L488 204 L488 222 L478 268 Z" stroke="#60A5FA" stroke-width="1.5" />
-            <path d="M478 250 L512 258 L518 228 L488 204" stroke="#BFDBFE" stroke-width="2" />
-            <path d="M500 248 L514 252" stroke="#C2FF2E" stroke-width="2.6" opacity="0.95" />
-            <path d="M120 228 L250 196 L302 210 L276 238 L148 264 Z" stroke="#BAE6FD" stroke-width="1.5" fill="rgba(16,48,108,0.28)" />
-            <path d="M168 216 L222 202 L250 208 L212 226 Z" stroke="#E0F2FE" stroke-width="1.2" opacity="0.75" />
-            <ellipse cx="110" cy="286" rx="18" ry="10" stroke="#60A5FA" stroke-width="1.8" fill="#040812" />
-            <ellipse cx="210" cy="302" rx="18" ry="10" stroke="#60A5FA" stroke-width="1.8" fill="#040812" />
-            <ellipse cx="340" cy="272" rx="17" ry="9" stroke="#60A5FA" stroke-width="1.8" fill="#040812" />
-            <ellipse cx="440" cy="280" rx="17" ry="9" stroke="#93C5FD" stroke-width="1.8" fill="#040812" />
-            <rect x="412" y="142" width="34" height="12" rx="3" fill="#C2FF2E" fill-opacity="0.95" />
-            <circle cx="429" cy="136" r="8" fill="#C2FF2E" fill-opacity="0.3" />
-            <path d="M348 176 L248 214" stroke="#C2FF2E" stroke-width="1.4" stroke-dasharray="4 3" opacity="0.9" />
+          <!-- Fully inset kayar kasa: ≥12% pad all sides, beacon flush on cab roof -->
+          <g fill="none" stroke-linejoin="round" stroke-linecap="round" transform="translate(12 8)">
+            <path d="M78 228 L188 200 L318 220 L198 254 Z" stroke="#3B82FF" stroke-width="2" fill="rgba(8,22,46,0.55)" />
+            <path d="M78 228 L198 254 L198 268 L78 242 Z" stroke="#2563EB" stroke-width="1.5" fill="rgba(4,12,28,0.7)" />
+            <path d="M318 220 L198 254 L198 268 L318 234 Z" stroke="#1D4ED8" stroke-width="1.5" fill="rgba(6,18,40,0.65)" />
+            <path d="M64 248 L78 228 L78 242 L64 260 Z" stroke="#60A5FA" stroke-width="1.7" fill="rgba(10,30,66,0.5)" />
+            <path d="M64 248 L64 260 L198 268 L198 254 Z" stroke="#3B82FF" stroke-width="1.2" opacity="0.7" />
+            <path d="M112 220 L218 246" stroke="#60A5FA" stroke-width="1" opacity="0.5" />
+            <path d="M148 210 L250 236" stroke="#60A5FA" stroke-width="1" opacity="0.42" />
+            <path d="M184 204 L280 228" stroke="#60A5FA" stroke-width="1" opacity="0.38" />
+            <path d="M278 212 L318 220 L318 176 L278 168 Z" stroke="#60A5FA" stroke-width="1.9" fill="rgba(15,40,88,0.45)" />
+            <path d="M278 168 L318 176 L318 184 L278 176 Z" stroke="#93C5FD" stroke-width="1.3" />
+            <path d="M318 220 L388 234 L396 200 L366 172 L328 168 L318 180 Z" stroke="#93C5FD" stroke-width="2" fill="rgba(12,36,78,0.58)" />
+            <path d="M328 168 L366 172 L378 192 L338 188 Z" stroke="#BFDBFE" stroke-width="1.4" fill="rgba(59,130,255,0.18)" />
+            <path d="M388 234 L396 200 L396 212 L388 246 Z" stroke="#60A5FA" stroke-width="1.4" />
+            <path d="M388 234 L416 240 L422 218 L396 200" stroke="#BFDBFE" stroke-width="1.9" />
+            <path d="M406 232 L418 236" stroke="#C2FF2E" stroke-width="2.4" opacity="0.95" />
+            <path d="M128 214 L218 192 L260 202 L242 224 L148 240 Z" stroke="#BAE6FD" stroke-width="1.4" fill="rgba(16,48,108,0.28)" />
+            <path d="M164 206 L204 194 L226 200 L196 212 Z" stroke="#E0F2FE" stroke-width="1.1" opacity="0.75" />
+            <ellipse cx="118" cy="262" rx="14" ry="7.5" stroke="#60A5FA" stroke-width="1.7" fill="#040812" />
+            <ellipse cx="188" cy="272" rx="14" ry="7.5" stroke="#60A5FA" stroke-width="1.7" fill="#040812" />
+            <ellipse cx="292" cy="248" rx="13" ry="7" stroke="#60A5FA" stroke-width="1.7" fill="#040812" />
+            <ellipse cx="366" cy="256" rx="13" ry="7" stroke="#93C5FD" stroke-width="1.7" fill="#040812" />
+            <!-- Beacon flush on cab roof (cab roof ≈ y=168) -->
+            <rect x="338" y="158" width="28" height="10" rx="2.5" fill="#C2FF2E" fill-opacity="0.95" />
+            <rect x="342" y="156" width="20" height="3" rx="1.5" fill="#E8FF8A" fill-opacity="0.85" />
+            <path d="M298 178 L228 204" stroke="#C2FF2E" stroke-width="1.3" stroke-dasharray="4 3" opacity="0.85" />
           </g>
         </svg>
         <div class="og-hud-bottom">

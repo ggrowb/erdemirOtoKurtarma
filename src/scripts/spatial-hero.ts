@@ -423,36 +423,38 @@ function mat4Multiply(a: Float32Array, b: Float32Array): Float32Array {
  */
 function computeTruckFraming(aspect: number, isDesktop: boolean) {
   if (!isDesktop) {
-    // Mobile: lift truck into upper HUD so bottom chrome never crosses tires
+    // Pulled past f05b856 for ~8% pad; mobile viewport inset keeps chrome clear
     return {
-      fov: 0.76,
-      camZ: -7.8,
-      offsetX: 0.008,
-      shiftY: -0.1,
-      meshY: 0.22,
-      yawBase: -2.22,
-      yawAmp: 0.06,
-      pitchBase: 0.18,
-      parallaxX: 0.08,
-      parallaxY: 0.04,
+      fov: 0.9,
+      camZ: -11.6,
+      offsetX: 0.02,
+      shiftY: 0.03,
+      meshX: 0.42,
+      meshY: -0.48,
+      yawBase: -2.27,
+      yawAmp: 0.07,
+      pitchBase: 0.22,
+      parallaxX: 0.1,
+      parallaxY: 0.05,
     };
   }
 
-  // Desktop: commanding scale + vertical center; narrow HUD still padded.
-  const narrow = Math.max(0, 1.15 - aspect);
-  const fov = 0.62 + narrow * 0.16;
-  const camZ = -(5.7 + narrow * 1.9);
+  // Far enough that rear ramp clears left border with ~8%+ pad on all sides
+  const narrow = Math.max(0, 1.35 - aspect);
+  const fov = 0.8 + narrow * 0.32;
+  const camZ = -(11.2 + narrow * 4.2);
   return {
     fov,
     camZ,
-    offsetX: 0.004,
-    shiftY: -0.04,
-    meshY: 0.12,
-    yawBase: -2.22,
-    yawAmp: 0.045,
-    pitchBase: 0.18,
-    parallaxX: 0.07,
-    parallaxY: 0.035,
+    offsetX: 0.018,
+    shiftY: 0.01 + narrow * 0.015,
+    meshX: 0.48,
+    meshY: -0.42,
+    yawBase: -2.27,
+    yawAmp: 0.06,
+    pitchBase: 0.22,
+    parallaxX: 0.1,
+    parallaxY: 0.05,
   };
 }
 
@@ -743,17 +745,17 @@ function startCanvas2DEngine(
     const sinY = Math.sin(yaw);
     const cosX = Math.cos(pitch);
     const sinX = Math.sin(pitch);
-    const camDist = Math.abs(framing2d.camZ) * 0.9;
+    const camDist = Math.abs(framing2d.camZ) * 0.96;
     const scalePad = isDesktop
-      ? aspect2d < 1.0
-        ? 1.12
-        : aspect2d < 1.3
-          ? 1.22
-          : 1.3
-      : 1.05;
+      ? aspect2d < 1.05
+        ? 0.62
+        : aspect2d < 1.35
+          ? 0.68
+          : 0.74
+      : 0.66;
     const scale = Math.min(width, height) * scalePad;
-    const cx = width * 0.5;
-    const cy = height * (isDesktop ? 0.48 : 0.4);
+    const cx = width * (isDesktop ? 0.54 : 0.52) + framing2d.meshX * scale * 0.08;
+    const cy = height * (isDesktop ? 0.54 : 0.52);
 
     const project = ([x, y, z]: Vec3): [number, number, number] => {
       const rx = x * cosY - z * sinY;
@@ -974,8 +976,8 @@ export function initSpatialHero() {
     const pitch = framing.pitchBase + my * framing.parallaxY;
     const bob = Math.sin(t * 1.35) * 0.03;
 
-    // Drop mesh slightly so the cab roof clears the HUD top badges
-    let mv = mat4Translate(0, framing.meshY + bob, camZ);
+    // meshX shifts the asymmetric kayar kasa (rear-heavy) into the HUD center
+    let mv = mat4Translate(framing.meshX, framing.meshY + bob, camZ);
     mv = mat4Multiply(mv, mat4RotateX(pitch));
     mv = mat4Multiply(mv, mat4RotateY(yaw));
     const mvp = mat4Multiply(proj, mv);
